@@ -488,6 +488,9 @@ html.nolbl .nav .nv svg{padding:7px}
 .ibs svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .seg .ibs svg{color:inherit}
 .ibs.soft{background:#DCE5F1;color:#2B55A8}.ibs.green{background:linear-gradient(135deg,var(--frame),color-mix(in srgb,var(--frame) 55%,#3CB98A));color:#fff}
+/* 2.01: zoom percentage always shown */
+body.ui-l .zm .zv{display:block;min-width:0;padding:0 1px;font-size:12px}
+body.ui-l .zm .ib{min-width:26px}
 </style></head><body>
 
 <div class="bar top"><i id="hprog"></i>
@@ -849,7 +852,7 @@ html.nolbl .nav .nv svg{padding:7px}
 </div>
 <div class="toast" id="toast"></div>
 
-<script>/*APP_VERSION*/window.APP_VERSION="2.00";/*END*/
+<script>/*APP_VERSION*/window.APP_VERSION="2.01";/*END*/
 document.querySelectorAll("[data-ver]").forEach(e=>e.textContent="الإصدار "+window.APP_VERSION.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(".","٫"))</script>
 <script src="data.js"></script>
 <script>
