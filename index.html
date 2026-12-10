@@ -444,7 +444,7 @@ body.ui-l .bar.top>*{zoom:min(var(--uiz),1.15)}
 @media (prefers-color-scheme: dark){:root:not([data-theme]):not([data-ibg="green"]) .bar{--itile:rgba(43,85,168,.32);--iicon:#A9C2EE}}
 .bar.top{background:linear-gradient(180deg,color-mix(in srgb,var(--frame) 10%,var(--paper)),color-mix(in srgb,var(--frame) 3%,var(--paper)));border-bottom:0;box-shadow:0 1px 0 var(--line),0 4px 14px rgba(0,0,0,.05);border-radius:0 0 18px 18px;position:relative;z-index:2}
 #hprog{height:3px;bottom:0;border-radius:3px}
-.bar.top .grp .ib{background:var(--itile);color:var(--iicon);border-radius:11px}
+.bar.top .grp .ib{background:transparent;color:var(--iicon);border-radius:11px}
 .bar.top .grp .ib svg{stroke:currentColor}
 .bar.bot.nav{margin:0 10px calc(6px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:0 6px 20px rgba(0,0,0,.10)}
 .nav .nv svg{box-sizing:content-box;padding:6px;width:21px;height:21px;border-radius:11px;background:var(--itile);color:var(--iicon)}
@@ -848,7 +848,7 @@ html.nolbl .nav .nv svg{padding:7px}
 </div>
 <div class="toast" id="toast"></div>
 
-<script>/*APP_VERSION*/window.APP_VERSION="1.97";/*END*/
+<script>/*APP_VERSION*/window.APP_VERSION="1.98";/*END*/
 document.querySelectorAll("[data-ver]").forEach(e=>e.textContent="الإصدار "+window.APP_VERSION.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(".","٫"))</script>
 <script src="data.js"></script>
 <script>
