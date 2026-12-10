@@ -436,6 +436,58 @@ html.nolbl .nv span{display:none}html.nolbl .nv{padding:7px 4px}
 .bar.top .ib svg{width:20px;height:20px}
 .bar.top .wbal{height:28px;font-size:14px;line-height:28px;min-width:40px;padding:0 7px}
 body.ui-l .bar.top>*{zoom:min(var(--uiz),1.15)}
+
+/* 1.93: modern look (as in the Kotlin app 2.54–2.61) */
+:root{--itile:#DCE5F1;--iicon:#2B55A8;--f-list:var(--f-ui);--lsz:1}
+:root[data-ibg="green"]{--itile:linear-gradient(135deg,var(--frame),color-mix(in srgb,var(--frame) 55%,#3CB98A));--iicon:#fff}
+:root[data-theme="dark"]:not([data-ibg="green"]) .bar,:root[data-theme="black"]:not([data-ibg="green"]) .bar{--itile:rgba(43,85,168,.32);--iicon:#A9C2EE}
+@media (prefers-color-scheme: dark){:root:not([data-theme]):not([data-ibg="green"]) .bar{--itile:rgba(43,85,168,.32);--iicon:#A9C2EE}}
+.bar.top{background:linear-gradient(180deg,color-mix(in srgb,var(--frame) 10%,var(--paper)),color-mix(in srgb,var(--frame) 3%,var(--paper)));border-bottom:0;box-shadow:0 1px 0 var(--line),0 4px 14px rgba(0,0,0,.05);border-radius:0 0 18px 18px;position:relative;z-index:2}
+#hprog{height:3px;bottom:0;border-radius:3px}
+.bar.top .grp .ib{background:var(--itile);color:var(--iicon);border-radius:11px}
+.bar.top .grp .ib svg{stroke:currentColor}
+.bar.bot.nav{margin:0 10px calc(6px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:0 6px 20px rgba(0,0,0,.10)}
+.nav .nv svg{box-sizing:content-box;padding:6px;width:21px;height:21px;border-radius:11px;background:var(--itile);color:var(--iicon)}
+html.nolbl .nav .nv svg{padding:7px}
+.page{border-radius:14px}
+.otabs button{--a1:#1F7A54;--a2:#34A77A;color:var(--a1);background:color-mix(in srgb,var(--a1) 8%,transparent);border-radius:14px}
+.otabs button[data-op="look"]{--a1:#AD3E64;--a2:#DD6F92}
+.otabs button[data-op="font"]{--a1:#4447A8;--a2:#7A70DC}
+.otabs button[data-op="tools"]{--a1:#B8741E;--a2:#E2A845}
+.otabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-weight:700}
+.otabs{border-bottom:0}
+.ochips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 12px 8px;position:sticky;background:var(--chrome);z-index:1;border-bottom:1px solid var(--line);flex:none}
+.ochips:empty{display:none}
+.ochips button{padding:6px 12px;border-radius:999px;font-size:13px;color:var(--a1);background:color-mix(in srgb,var(--a1) 9%,transparent);white-space:nowrap;line-height:1.3}
+.ochips button[aria-pressed="true"]{background:var(--a1);color:#fff;font-weight:700}
+#opts .opn .ol{font-size:15px;font-weight:700;color:var(--a1,var(--frame))}
+#opts .opn .ol::before{width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--a1,var(--gold)),var(--a2,var(--gold)))}
+.wide:not(.alt){background:linear-gradient(135deg,var(--frame),color-mix(in srgb,var(--frame) 55%,#3CB98A));color:#fff;border:0;box-shadow:0 3px 10px color-mix(in srgb,var(--frame) 22%,transparent)}
+.hc .hcard{--a1:#1F7A54}
+.hc .hcard:nth-child(6n+2){--a1:#0C7480}.hc .hcard:nth-child(6n+3){--a1:#B8741E}.hc .hcard:nth-child(6n+4){--a1:#4447A8}.hc .hcard:nth-child(6n+5){--a1:#AD3E64}.hc .hcard:nth-child(6n){--a1:#2264B8}
+.hcard:not(.prim){box-shadow:inset -4px 0 0 var(--a1),0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(60,40,0,.06)}
+.hcard:not(.prim) .ht{color:var(--a1)}
+.hcard .ht svg{box-sizing:content-box;padding:8px;width:19px;height:19px;border-radius:12px;background:var(--itile);stroke:var(--iicon)}
+.hcard.prim .ht svg{background:rgba(255,255,255,.14);stroke:var(--gold)}
+.hql button{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.hql svg{box-sizing:content-box;padding:7px;width:20px;height:20px;border-radius:11px;background:var(--itile);color:var(--iicon)}
+.it .no.nmk{border-color:#E2A845;color:#B8741E;background:color-mix(in srgb,#E2A845 13%,transparent)}
+.it .no.nmd{border-color:#26A3AE;color:#0C7480;background:color-mix(in srgb,#26A3AE 13%,transparent)}
+/* list & descriptions font */
+.hint,.sw small,.seg small,.hcard .hs,.it .s,.ash{font-family:var(--f-list)}
+.hint,.sw small,.seg small{font-size:calc(11px*var(--lsz))}
+.sw b,.seg b{font-family:var(--f-list);font-size:calc(14px*var(--lsz))}
+.seg.s4 b{font-size:calc(13px*var(--lsz))}
+.it .s,.hcard .hs{font-size:calc(12px*var(--lsz))}
+.seg button small{color:var(--muted);line-height:1.5}
+/* surah header drawn on a canvas */
+.hd canvas{position:absolute;left:0;top:0;pointer-events:none}
+.hd .nm{position:absolute;opacity:0;font-size:1px!important;pointer-events:none;white-space:nowrap}
+.hdp{height:62px;flex:none!important;border-radius:12px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.ibs{display:grid;place-items:center;width:38px;height:38px;border-radius:12px}
+.ibs svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg .ibs svg{color:inherit}
+.ibs.soft{background:#DCE5F1;color:#2B55A8}.ibs.green{background:linear-gradient(135deg,var(--frame),color-mix(in srgb,var(--frame) 55%,#3CB98A));color:#fff}
 </style></head><body>
 
 <div class="bar top"><i id="hprog"></i>
@@ -505,6 +557,10 @@ body.ui-l .bar.top>*{zoom:min(var(--uiz),1.15)}
       <button class="wide" id="asGo">بدء التمرير التلقائي</button>
       <small class="ash" style="display:block;color:var(--muted);font-size:.78rem;line-height:1.5;margin-top:6px">أثناء التمرير: لمسة على الصفحة توقفه مؤقتًا، ولمسة أخرى تستأنفه. والضغط المطوّل على آية يفتح خياراتها، ثم تستأنف بلمسة.</small>
       </div>
+      <div class="og"><div class="ol">ملء الشاشة</div>
+      <div class="seg s3" id="barsG"><button data-bars="auto"><b>الوضع الحالي</b><small>تختفي الأشرطة أثناء القراءة</small></button><button data-bars="full"><b>ملء الشاشة</b><small>تختفي معها أشرطة الجوال أيضًا</small></button><button data-bars="keep"><b>ظاهرة دائمًا</b><small>لا تختفي الأشرطة</small></button></div>
+      <small class="hint">في التقليب الجانبي تختفي الأشرطة عند تقليب الصفحة وتعود بلمس الصفحة، وفي التمرير للأعلى تختفي بالتمرير للأسفل وتعود بالتمرير للأعلى أو بلمس الصفحة.</small>
+      </div>
       <div class="og"><div class="ol">الصفحة</div>
       <label class="sw"><span><b>ملء الشاشة بالصفحة</b><small>تمتد الصفحة إلى أسفل الشاشة فلا يبقى فراغ، وتتباعد السطور قليلًا دون تغيير حجم الخط</small></span><input type="checkbox" id="fillT"><i></i></label>
       <label class="sw"><span><b>إبقاء الشاشة مضاءة</b><small>لا تنطفئ الشاشة أثناء القراءة</small></span><input type="checkbox" id="wakeT"><i></i></label>
@@ -532,6 +588,10 @@ body.ui-l .bar.top>*{zoom:min(var(--uiz),1.15)}
       <label class="sw"><span><b>فلتر الضوء الأزرق</b><small>طبقة دافئة فوق الشاشة لراحة العين ليلًا</small></span><input type="checkbox" id="blT"><i></i></label>
       <div class="rngw" id="blW"><small>خفيف</small><input type="range" id="blR" min="10" max="60" step="5" aria-label="قوة الفلتر"><small>قوي</small><b id="blP" style="min-width:3em;text-align:center;color:var(--frame);font-weight:700">30%</b></div>
       </div>
+      <div class="og"><div class="ol">خلفيات المفاتيح</div>
+      <div class="seg" id="ibgG"><button data-ibg="soft"><i class="ibs soft"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i><b>ناعمة زرقاء</b></button><button data-ibg="green"><i class="ibs green"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i><b>خضراء</b></button></div>
+      <small class="hint">المربعات خلف رموز الشريط العلوي والسفلي وبطاقات شاشة البداية.</small>
+      </div>
       <div class="og"><div class="ol">شاشة البداية</div>
         <label class="sw"><span><b>إظهارها عند فتح التطبيق</b><small>صفحة ترحيب فيها متابعة القراءة وورد اليوم وآية اليوم</small></span><input type="checkbox" id="homeT"><i></i></label>
         <div class="ol" style="margin-top:4px">ما يظهر عليها</div>
@@ -549,10 +609,23 @@ body.ui-l .bar.top>*{zoom:min(var(--uiz),1.15)}
         <div class="fl" id="ufList"></div>
         <div class="spd"><button class="ib" id="uzM" aria-label="تصغير خط التطبيق">−</button><div><b id="uzV"></b><small>حجم خط التطبيق</small></div><button class="ib" id="uzP" aria-label="تكبير خط التطبيق">+</button></div>
       </div>
+      <div class="og"><div class="ol">خط القوائم والتعريفات</div>
+        <small class="hint">لقوائم الفهرس والإعدادات والأسطر التي تشرحها. «كخط التطبيق» يجعلها بخط التطبيق.</small>
+        <div class="spd"><button class="ib" id="lzM" aria-label="تصغير خط القوائم">−</button><div><b id="lzV"></b><small>حجم خط القوائم</small></div><button class="ib" id="lzP" aria-label="تكبير خط القوائم">+</button></div>
+        <div class="fl" id="lfList"></div>
+      </div>
       <div class="og"><div class="ol">خط القرآن عند التكبير</div>
         <small class="hint">يظهر الخط الذي تختاره عندما تكبّر الصفحة أكثر من ١٠٠٪. في الحجم الطبيعي تبقى الصفحة بخط المصحف الأصلي وترتيب أسطره.</small>
         <div class="fl" id="qfList"></div>
         <div class="spd"><button class="ib" id="fzM" aria-label="تصغير">−</button><div><b id="fzV"></b><small>حجم التكبير</small></div><button class="ib" id="fzP" aria-label="تكبير">+</button></div>
+      </div>
+      <div class="og"><div class="ol">اسم السورة في الصفحة</div>
+        <div class="hd hdp" id="hdPrev" data-s="1"><canvas></canvas></div>
+        <div class="spd"><button class="ib" id="shM" aria-label="تصغير اسم السورة">−</button><div><b id="shV"></b><small>حجم اسم السورة</small></div><button class="ib" id="shP" aria-label="تكبير اسم السورة">+</button></div>
+        <label class="sw"><span><b>اسم السورة بخط عريض</b><small>يُرسم اسم السورة داخل إطارها أثقل وأوضح</small></span><input type="checkbox" id="shB"><i></i></label>
+        <div class="seg" id="shFr"><button data-shfr="deco"><b>إطار مزخرف</b></button><button data-shfr="simple"><b>إطار بسيط</b></button></div>
+        <small class="hint">خط اسم السورة. «خط المصحف المزخرف» خط المصحف المطبوع لأسماء السور، وكل الأسماء بحجم واحد.</small>
+        <div class="fl" id="hfList"></div>
       </div>
       <div class="og" id="wsG" hidden><div class="ol">خط الودجت</div>
         <small class="hint">لكل ودجت على الشاشة الرئيسية خطها وحجمه وسماكته ولون رقمها. تظهر هذه الإعدادات أيضًا عند إضافة ودجت جديدة.</small>
@@ -775,7 +848,7 @@ body.ui-l .bar.top>*{zoom:min(var(--uiz),1.15)}
 </div>
 <div class="toast" id="toast"></div>
 
-<script>/*APP_VERSION*/window.APP_VERSION="1.92";/*END*/
+<script>/*APP_VERSION*/window.APP_VERSION="1.97";/*END*/
 document.querySelectorAll("[data-ver]").forEach(e=>e.textContent="الإصدار "+window.APP_VERSION.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(".","٫"))</script>
 <script src="data.js"></script>
 <script>
@@ -837,7 +910,7 @@ function build(pg){
   const ff=`QP${pg}`;
   for(const l of d.l){
     let r;
-    if(l[0]==='h'){r=document.createElement('div');r.className='hd';r.innerHTML='<div class="box"><span class="nm"></span></div>';r.querySelector('.nm').textContent='سورة '+S[l[1]-1][0]}
+    if(l[0]==='h'){r=surahHead(l[1])}
     else if(l[0]==='b'){r=document.createElement('div');r.className='bs';r.textContent=l[1]}
     else{r=document.createElement('div');r.className='ln'+(pg<=2?' c':'');r.style.fontFamily=ff;
       const toks=l[1].split(' ');let k=0;
@@ -864,7 +937,7 @@ function fit(el,pg){
   } else fs=(ratio||0.058)*lines.clientWidth*1.12;
   el.querySelectorAll('.ln').forEach(r=>r.style.fontSize=fs+'px');
   el.querySelectorAll('.bs').forEach(r=>{r.style.fontSize=(fs*.95)+'px'});
-  el.querySelectorAll('.hd .nm').forEach(r=>{r.style.fontSize=(fs*.95)+'px'});
+  el.querySelectorAll('.hd').forEach(drawHead);
   return fs;
 }
 
@@ -888,12 +961,13 @@ function reflow(el,pg,fs){
       }
     } else {block=null;
       if(r.classList.contains('bs'))r.style.fontSize=(fs*.95*zoom)+'px';
-      else {r.querySelector('.nm').style.fontSize=(fs*.95*zoom)+'px';}
+      else {r.style.height=(fs*zoom*1.6)+'px';r.style.padding='0'}
       out.appendChild(r);}
   }
   lines.replaceWith(out); el.classList.add('zoomed'); el.style.height='auto';
   // shrink any single glyph run (basmala, surah name) that is wider than the page
-  out.querySelectorAll('.bs, .hd .nm').forEach(x=>{const avail=out.clientWidth*.88;const w=x.classList.contains('nm')?x.getBoundingClientRect().width:x.scrollWidth;
+  out.querySelectorAll('.hd').forEach(drawHead);
+  out.querySelectorAll('.bs').forEach(x=>{const avail=out.clientWidth*.88;const w=x.classList.contains('nm')?x.getBoundingClientRect().width:x.scrollWidth;
     if(w>avail)x.style.fontSize=(parseFloat(x.style.fontSize)*avail/w)+'px'});
 }
 
@@ -1207,7 +1281,7 @@ view.addEventListener('click',e=>{if(Date.now()-lpFired<600)return;
   if(as.on&&!hifz&&(e.target.closest('.page')||e.target===view||e.target===stage)){if(selV>=0)clearSel();asTapToggle();return}
   if(selV>=0&&!e.target.closest('.sel')){clearSel();return}
   if(hifz){const pe=e.target.closest('.page');if(pe)revealNext(pe,'w');return}
-  if(e.target.closest('.page')||e.target===view||e.target===stage)toggleImm()});
+  if(e.target.closest('.page')||e.target===view||e.target===stage){if(barsM!=='keep')toggleImm()}});
 
 async function verseText(v){const T=await loadText();const[s2,a2]=vKey(v);return `﴿${T.u[v]}﴾ [${S[s2-1][0]}: ${ar(a2)}]`}
 function copyText(t){
@@ -1307,7 +1381,7 @@ function renderList(){
   if(tab==='Q'){runSearch();return}
   if(tab==='N'){renderNotes(L);return}
   if(tab==='S'){S.forEach((s,i)=>{const n=i+1,pg=surahStart[n];const b=document.createElement('button');b.className='it'+(surahAt(cur)===n?' cur':'');
-    b.innerHTML=`<span class="no">${ar(n)}</span><span class="t"></span><span class="s">${s[1]==='meccan'?'مكية':'مدنية'} · ${ar(s[2])} آية · ص ${ar(pg)}</span>`;b.querySelector('.t').textContent=s[0];b.onclick=()=>{$('sheet').hidden=true;show(pg)};L.appendChild(b)})}
+    b.innerHTML=`<span class="no ${s[1]==='meccan'?'nmk':'nmd'}">${ar(n)}</span><span class="t"></span><span class="s">${s[1]==='meccan'?'مكية':'مدنية'} · ${ar(s[2])} آية · ص ${ar(pg)}</span>`;b.querySelector('.t').textContent=s[0];b.onclick=()=>{$('sheet').hidden=true;show(pg)};L.appendChild(b)})}
   else if(tab==='J'){JUZ.forEach((pg,i)=>{const b=document.createElement('button');b.className='it'+(juzAt(cur)===i+1?' cur':'');
     b.innerHTML=`<span class="no">${ar(i+1)}</span><span class="t">الجزء ${ar(i+1)}</span><span class="s">سورة ${S[surahAt(pg)-1][0]} · ص ${ar(pg)}</span>`;b.onclick=()=>{$('sheet').hidden=true;show(pg)};L.appendChild(b)})}
   else{
@@ -1736,7 +1810,7 @@ asSync();
 // ---- full-screen reading: tap the page to hide or show the bars ----
 let imm=false;
 function toggleImm(on){imm=on===undefined?!imm:on;document.body.classList.toggle('imm',imm);
-  try{if(window.AndroidBridge&&AndroidBridge.immersive)AndroidBridge.immersive(imm)}catch(e){}
+  try{if(window.AndroidBridge&&AndroidBridge.immersive)AndroidBridge.immersive(imm&&barsM==='full')}catch(e){}
   if(imm&&!store.get('mushaf-immtip')){store.set('mushaf-immtip','1');toast('المس الصفحة مرة أخرى لإظهار الأزرار')}}
 
 // ---- personal notes ----
@@ -1905,6 +1979,7 @@ function fontList(el,list,cur,sample,onPick){el.replaceChildren();list.forEach((
   b.innerHTML=`<b></b><span></span>`;b.querySelector('b').textContent=nm;const sp=b.querySelector('span');sp.textContent=sample;
   if(k==='mushaf'){pageFont(1).then(()=>{sp.style.fontFamily='QP1';sp.textContent=P[0].l.filter(x=>x[0]==='t')[1][1]}).catch(()=>{})}
   else if(k==='sysfont')sp.style.fontFamily='system-ui,sans-serif';
+  else if(k==='app')sp.style.fontFamily='var(--f-ui)';
   else loadFx(k).then(()=>{sp.style.fontFamily=famOf(k)}).catch(()=>{});
   b.onclick=()=>onPick(k);el.appendChild(b)})}
 const UFONTS=[['cairo','القاهرة'],['tajawal','تجوال'],['kufi','الكوفي'],['naskh','النسخ'],['markazi','مركزي'],['lateef','لطيف'],['sch','شهرزاد'],['plex','بلكس'],['almarai','المراعي'],['notosans','نوتو سانس'],['readex','ريدكس'],['messiri','المسيري'],['changa','تشانغا'],['reem','ريم الكوفي'],['system','خط الجهاز']];
@@ -2484,6 +2559,143 @@ function syncLrB(){$('lrB').hidden=lastRead<0;fitMeta();if(lastRead>=0)$('lrB').
 $('lrB').onclick=()=>{goLastRead();if(lastRead>=0)toast('وقف الورد: '+vRef(lastRead))};
 syncLrB();
 $('contGo').onclick=goLastRead; $('contX').onclick=()=>{$('cont').hidden=true};
+
+// ---- 1.93: fill-screen modes (auto: the bars hide while reading; full: the phone's bars too; keep: always shown) ----
+var barsM=['auto','full','keep'].includes(store.get('mushaf-bars'))?store.get('mushaf-bars'):'auto';
+function renderBars(){document.querySelectorAll('#barsG [data-bars]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bars===barsM))}
+document.querySelectorAll('#barsG [data-bars]').forEach(b=>b.onclick=()=>{barsM=b.dataset.bars;store.set('mushaf-bars',barsM);renderBars();if(imm)toggleImm(false)});
+renderBars();
+{let uT=0,lastY=null,acc=0;['touchstart','touchmove','wheel'].forEach(ev=>view.addEventListener(ev,()=>{uT=Date.now()},{passive:true}));
+  view.addEventListener('scroll',()=>{const y=view.scrollTop;if(lastY===null){lastY=y;return}const d=y-lastY;lastY=y;
+    if(barsM==='keep'||mode!=='v'||Date.now()-uT>800||(typeof as!=='undefined'&&as.on))return;
+    acc=acc*d>0?acc+d:d;if(acc>40&&!imm){acc=0;toggleImm(true)}else if(acc<-70&&imm){acc=0;toggleImm(false)}},{passive:true})}
+{const sh0=show;show=function(pg,keep){const was=cur;const r=sh0.apply(this,arguments);
+  try{if(barsM!=='keep'&&mode!=='v'&&!keep&&was&&pg!==was&&Math.abs(pg-was)<=2&&!imm&&$('home').hidden!==false&&document.querySelectorAll('.ovl:not([hidden])').length===0)toggleImm(true)}catch(e){}
+  return r}}
+
+// ---- 1.93: surah header: decorated frame, calligraphy font, one size for all names ----
+var HFONTS=[['deco','خط المصحف المزخرف'],['amiri','أميري'],['amiriq','أميري قرآن'],['sch','شهرزاد'],['naskh','النسخ'],['reem','ريم الكوفي'],['messiri','المسيري'],['kufi','الكوفي']];
+var hs={font:HFONTS.some(f=>f[0]===store.get('mushaf-shf'))?store.get('mushaf-shf'):'deco',
+  frame:store.get('mushaf-shfr')==='deco'?'deco':'simple',
+  size:Math.max(50,Math.min(100,+(store.get('mushaf-shsz')||80)||80)),bold:store.get('mushaf-shb')==='1'};
+var hReady={},hU={};
+const hFam=k=>k==='deco'?'FX_deco':k==='amiri'?'QAMIRI':'FX_'+k;
+function hLoad(k){if(hReady[k])return Promise.resolve();
+  const p=k==='deco'?face('FX_deco','FX_deco','fx/suranames.woff2'):k==='amiri'?face('QAMIRI','AMIRI','f/AMIRI.woff2'):loadFx(k);
+  return p.then(()=>{hReady[k]=true})}
+function hText(n,k){return k==='deco'?String.fromCharCode(0xE000+parseInt(String(n).padStart(3,'0'),16))+' ':'سورة '+S[n-1][0]}
+function hFont(k,px){return `${hs.bold?'700 ':''}${px}px ${hFam(k)}`}
+// the ink of all 114 names together, at 100px: every name gets the same size
+function hUnion(k){const key=k+(hs.bold?'b':'');if(hU[key])return hU[key];
+  const c=document.createElement('canvas').getContext('2d');c.font=hFont(k,100);c.direction=k==='deco'?'ltr':'rtl';let W=1,A=1,Dd=0;
+  for(let n=1;n<=114;n++){const m=c.measureText(hText(n,k));W=Math.max(W,m.actualBoundingBoxLeft+m.actualBoundingBoxRight);A=Math.max(A,m.actualBoundingBoxAscent);Dd=Math.max(Dd,m.actualBoundingBoxDescent)}
+  return hU[key]={W,A,D:Dd}}
+var hRO=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>drawHead(e.target))):null;
+function surahHead(n){const r=document.createElement('div');r.className='hd';r.dataset.s=n;r.innerHTML='<canvas></canvas><span class="nm"></span>';
+  r.querySelector('.nm').textContent='سورة '+S[n-1][0];if(hRO)hRO.observe(r);return r}
+function redrawHeads(){document.querySelectorAll('.hd').forEach(drawHead)}
+function pill(c,x,y,w,h){const r=h/2;c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.arc(x+w-r,y+r,r,-Math.PI/2,Math.PI/2);c.lineTo(x+r,y+h);c.arc(x+r,y+r,r,Math.PI/2,Math.PI*1.5);c.closePath()}
+function drawHead(hd){const cv=hd.querySelector('canvas');if(!cv||!hd.isConnected)return;const n=+hd.dataset.s||1;
+  const w=hd.clientWidth,h=hd.clientHeight;if(!w||!h)return;
+  if(!hReady[hs.font]){hLoad(hs.font).then(redrawHeads).catch(()=>{if(hs.font!=='amiri'){hReady[hs.font]=false}});}
+  const k=hReady[hs.font]?hs.font:'amiri';
+  const dpr=Math.min(3,Math.max(1,(window.devicePixelRatio||1)*1.25));
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';
+  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+  const cs=getComputedStyle(hd),V=x=>cs.getPropertyValue(x).trim();
+  const P={frame:V('--frame'),gold:V('--gold'),tint:V('--tint'),paper:V('--paper'),ink:V('--ink')};
+  const sc=hs.size/100;let aw,ah,hf;
+  if(hs.frame==='simple'){const u=Math.max(.7,Math.min(1.6,h/40));
+    pill(c,1+u,1+u,w-2-2*u,h-2-2*u);c.fillStyle=P.tint;c.fill();c.lineWidth=2*u;c.strokeStyle=P.frame;c.stroke();
+    const g=4.5*u;pill(c,1+g,1+g,w-2-2*g,h-2-2*g);c.lineWidth=u;c.strokeStyle=P.gold;c.stroke();
+    aw=w*.8;ah=h-2-2*(g+u);hf=Math.min(1.25*sc,1.05);}
+  else{decoFrame(c,w,h,P,n);aw=w*.44*.96;ah=h-2;hf=Math.min(1.1*sc,.95)}
+  const U=hUnion(k);const fs=Math.max(4,Math.min(ah*hf/(U.A+U.D),aw/U.W)*100);
+  const t=hText(n,k);c.font=hFont(k,fs);c.direction=k==='deco'?'ltr':'rtl';c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=P.ink;
+  const m=c.measureText(t);const x=w/2-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2;const y=h/2+(U.A-U.D)/2*fs/100;
+  c.fillText(t,x,y)}
+// as the Kotlin drawSurahFrame: a band with arabesques, the name in a cartouche, «ترتيبها» and «آياتها» in two medallions
+function decoFrame(c,w,h,P,n){const line=Math.max(1.2,h*.035);
+  const bl=line,bt=h*.06,bw=w-2*line,bh=h*.88,cy=bt+bh/2;
+  c.fillStyle=P.tint;c.fillRect(bl,bt,bw,bh);c.lineWidth=line*1.3;c.strokeStyle=P.frame;c.strokeRect(bl,bt,bw,bh);
+  const ins=line*2.6;c.lineWidth=line*.6;c.strokeStyle=P.gold;c.strokeRect(bl+ins,bt+ins,bw-2*ins,bh-2*ins);
+  const r=bh/2-ins,step=r*1.15;c.save();c.globalAlpha=.33;c.strokeStyle=P.frame;c.fillStyle=P.frame;
+  for(let x=bl+ins+step*.6;x<bl+bw-ins;x+=step){c.lineWidth=line*.7;c.beginPath();c.arc(x,cy,r*.32,0,7);c.stroke();
+    for(let q=0;q<4;q++){const a=(45+90*q)*Math.PI/180;c.beginPath();c.arc(x+Math.cos(a)*r*.55,cy+Math.sin(a)*r*.55,r*.13,0,7);c.fill()}}
+  c.restore();
+  const mr=bh*.42,mx=[w*.13,w*.87];
+  for(const m of mx){c.beginPath();c.arc(m,cy,mr,0,7);c.fillStyle=P.paper;c.fill();c.lineWidth=line;c.strokeStyle=P.frame;c.stroke();
+    c.beginPath();c.arc(m,cy,mr-line*1.8,0,7);c.lineWidth=line*.6;c.strokeStyle=P.gold;c.stroke()}
+  const cl=w*.27,cr=w*.73,ct=bt+ins*1.2,cb=bt+bh-ins*1.2,ch=cb-ct;
+  c.beginPath();c.moveTo(cl,cy);c.bezierCurveTo(cl+ch*.25,ct,cl+ch*.5,ct,cl+ch*.75,ct);c.lineTo(cr-ch*.75,ct);
+  c.bezierCurveTo(cr-ch*.5,ct,cr-ch*.25,ct,cr,cy);c.bezierCurveTo(cr-ch*.25,cb,cr-ch*.5,cb,cr-ch*.75,cb);c.lineTo(cl+ch*.75,cb);
+  c.bezierCurveTo(cl+ch*.5,cb,cl+ch*.25,cb,cl,cy);c.closePath();c.fillStyle=P.paper;c.fill();c.lineWidth=line;c.strokeStyle=P.frame;c.stroke();
+  c.fillStyle=P.gold;for(const [px,dir] of [[cl,-1],[cr,1]]){c.beginPath();c.arc(px+dir*line*3.2,cy,line*1.6,0,7);c.fill()}
+  c.fillStyle=P.ink;c.textAlign='center';c.direction='rtl';
+  const two=(x,a,b)=>{c.font=`${mr*.5}px QAMIRI,serif`;c.fillText(a,x,cy-mr*.08);c.font=`${mr*.62}px QAMIRI,serif`;c.fillText(b,x,cy+mr*.6)};
+  two(mx[1],'ترتيبها',ar(n));two(mx[0],'آياتها',ar(S[n-1][2]))}
+{const aT=applyTheme;applyTheme=function(){aT.apply(this,arguments);requestAnimationFrame(redrawHeads)}}
+addEventListener('resize',()=>requestAnimationFrame(redrawHeads));
+function renderHs(){$('shV').textContent=ar(hs.size)+'٪';$('shB').checked=hs.bold;
+  document.querySelectorAll('#shFr [data-shfr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.shfr===hs.frame));
+  const pv=$('hdPrev');pv.dataset.s=(typeof surahAt==='function'&&cur?surahAt(cur):1)||1;
+  const L=$('hfList');L.classList.add('g2');L.replaceChildren();
+  HFONTS.forEach(([k,nm])=>{const b=document.createElement('button');b.setAttribute('aria-pressed',k===hs.font);b.innerHTML='<b></b><span></span>';
+    b.querySelector('b').textContent=nm;const sp=b.querySelector('span');sp.textContent=hText(+pv.dataset.s,k);if(k==='deco')sp.dir='ltr';sp.style.visibility='hidden';
+    hLoad(k).then(()=>{sp.style.fontFamily=hFam(k);sp.style.visibility=''}).catch(()=>{sp.style.visibility=''});
+    b.onclick=()=>{hs.font=k;store.set('mushaf-shf',k);renderHs();redrawHeads()};L.appendChild(b)});
+  requestAnimationFrame(()=>drawHead(pv))}
+const setHs=(k,v,sk,sv)=>{hs[k]=v;store.set(sk,sv);hU={};renderHs();redrawHeads()};
+$('shM').onclick=()=>setHs('size',Math.max(50,hs.size-10),'mushaf-shsz',String(Math.max(50,hs.size-10)));
+$('shP').onclick=()=>setHs('size',Math.min(100,hs.size+10),'mushaf-shsz',String(Math.min(100,hs.size+10)));
+$('shB').onchange=e=>setHs('bold',e.target.checked,'mushaf-shb',e.target.checked?'1':'0');
+document.querySelectorAll('#shFr [data-shfr]').forEach(b=>b.onclick=()=>setHs('frame',b.dataset.shfr,'mushaf-shfr',b.dataset.shfr));
+hLoad(hs.font).then(redrawHeads).catch(()=>{});
+
+// ---- 1.93: key backgrounds ----
+var ibg=store.get('mushaf-ibg')==='green'?'green':'soft';
+function applyIbg(){document.documentElement.dataset.ibg=ibg;document.querySelectorAll('#ibgG [data-ibg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ibg===ibg))}
+document.querySelectorAll('#ibgG [data-ibg]').forEach(b=>b.onclick=()=>{ibg=b.dataset.ibg;store.set('mushaf-ibg',ibg);applyIbg()});
+applyIbg();
+
+// ---- 1.93: list & descriptions font ----
+var lfont=store.get('mushaf-lfn')||'app',lsz=Math.max(.85,Math.min(1.5,+(store.get('mushaf-lfs')||1)||1));
+function applyLfont(){const r=document.documentElement.style;r.setProperty('--lsz',lsz);
+  if(lfont==='app'||!UFONTS.some(f=>f[0]===lfont)){r.removeProperty('--f-list');return}
+  if(lfont==='system'){r.setProperty('--f-list','system-ui,sans-serif');return}
+  loadFx(lfont).then(()=>r.setProperty('--f-list',`FX_${lfont},var(--f-ui)`)).catch(()=>{})}
+function renderLfont(){$('lzV').textContent=ar(Math.round(lsz*100))+'٪';
+  fontList($('lfList'),[['app','كخط التطبيق']].concat(UFONTS.map(([k,n])=>[k==='system'?'sysfont':k,n])),lfont==='system'?'sysfont':lfont,'سورة البقرة · مدنية · ٢٨٦ آية',k=>{lfont=k==='sysfont'?'system':k;store.set('mushaf-lfn',lfont);applyLfont();renderLfont()});
+  $('lfList').classList.add('g2')}
+const setLsz=d=>{lsz=Math.round(Math.max(.85,Math.min(1.5,lsz+d))*100)/100;store.set('mushaf-lfs',lsz);applyLfont();renderLfont()};
+$('lzM').onclick=()=>setLsz(-.05);$('lzP').onclick=()=>setLsz(.05);
+applyLfont();
+
+// ---- 1.93: inner tabs of the options (one chip per section; a tap scrolls to it) ----
+const SHORT={'طريقة تحريك الصفحات':'التحريك','التمرير التلقائي':'التمرير','ملء الشاشة':'ملء الشاشة','الصفحة':'الصفحة','الحفظ':'الحفظ',
+  'لون الصفحة':'الألوان','خلفيات المفاتيح':'المفاتيح','شاشة البداية':'البداية','بداية الأسبوع':'الأسبوع',
+  'خط التطبيق':'التطبيق','خط القوائم والتعريفات':'القوائم','خط القرآن عند التكبير':'القرآن','اسم السورة في الصفحة':'اسم السورة','خط الودجت':'الودجت','خط التفسير والنصوص':'التفسير',
+  'المساعدة':'المساعدة','القراءة بدون إنترنت':'التنزيل','النسخة الاحتياطية':'النسخ الاحتياطي','ملاحظاتي وسجلّي':'ملاحظاتي'};
+const ACC=[['#1F7A54','#34A77A'],['#0C7480','#26A3AE'],['#B8741E','#E2A845'],['#4447A8','#7A70DC'],['#AD3E64','#DD6F92'],['#2264B8','#4C9EE3']];
+const jHash=t=>{let h=0;for(let i=0;i<t.length;i++)h=(Math.imul(31,h)+t.charCodeAt(i))|0;return h};
+document.querySelectorAll('#opts .opn .ol').forEach(o=>{const a=ACC[((jHash(o.textContent.trim())%6)+6)%6];o.style.setProperty('--a1',a[0]);o.style.setProperty('--a2',a[1])});
+{const sh=document.querySelector('#opts .sh'),tabs=document.querySelector('#opts .otabs'),ch=document.createElement('div');ch.className='ochips';tabs.after(ch);
+  const TAB_AC={read:'#1F7A54',look:'#AD3E64',font:'#4447A8',tools:'#B8741E'};
+  const groups=()=>{const p=document.querySelector('#opts .opn:not([hidden])');return p?[...p.querySelectorAll(':scope > .og')].filter(g=>!g.hidden&&g.querySelector(':scope > .ol')):[]};
+  const top=()=>ch.offsetTop+ch.offsetHeight;
+  function buildChips(){const gs=groups();ch.replaceChildren();ch.style.setProperty('--a1',TAB_AC[opTab]||'#1F7A54');ch.style.top=(parseFloat(getComputedStyle(tabs).top)||52)+tabs.offsetHeight+'px';
+    if(gs.length<2)return;gs.forEach(g=>{const t=g.querySelector(':scope > .ol').textContent.trim();const b=document.createElement('button');b.textContent=SHORT[t]||t;
+      b.onclick=()=>{const hh=(parseFloat(getComputedStyle(tabs).top)||52)+tabs.offsetHeight+ch.offsetHeight;
+        sh.scrollTo({top:Math.max(0,g.offsetTop-hh-6),behavior:'smooth'})};b._g=g;ch.appendChild(b)});chipFollow()}
+  function chipFollow(){const bs=[...ch.children];if(!bs.length)return;const hh=(parseFloat(getComputedStyle(tabs).top)||52)+tabs.offsetHeight+ch.offsetHeight;
+    let on=bs[0];for(const b of bs)if(b._g.offsetTop-hh-24<=sh.scrollTop)on=b;
+    if(sh.scrollTop+sh.clientHeight>=sh.scrollHeight-4)on=bs[bs.length-1];
+    bs.forEach(b=>b.setAttribute('aria-pressed',b===on))}
+  sh.addEventListener('scroll',chipFollow,{passive:true});
+  const so=setOpTab;setOpTab=function(t){so.apply(this,arguments);buildChips()};
+  new MutationObserver(()=>{if(!$('opts').hidden)requestAnimationFrame(buildChips)}).observe($('opts'),{attributes:true,attributeFilter:['hidden']});
+  window.buildChips=buildChips}
+{const fr=renderFonts;renderFonts=function(){fr.apply(this,arguments);renderLfont();renderHs()}}
 show(cur);
 if(homeOn)openHome();
 else if(lastRead>=0&&QDATA.vp[lastRead]!==cur){$('contT').textContent='· '+vRef(lastRead);$('cont').hidden=false;setTimeout(()=>{$('cont').hidden=true},9000)}
