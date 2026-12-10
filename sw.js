@@ -1,4 +1,5 @@
 // Keeps the mushaf site and downloaded recitations available without internet.
+// 1.92
 const SITE='mushaf-site-v1', AUDIO='mushaf-audio-v1';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

@@ -16,6 +16,9 @@
 :root[data-theme="green"]{--bg:#cbdccd; --paper:#e2eee3; --ink:#1a2a1f; --muted:#56695b; --frame:#25664a; --gold:#937537; --line:#b6cdbb; --chrome:#d8e7da; --hl:rgba(147,117,55,.28); --tint:rgba(37,102,74,.09); --lr:rgba(37,102,74,.14); --pl:rgba(37,102,74,.22)}
 :root[data-theme="black"]{--bg:#000; --paper:#000; --ink:#d8d2c3; --muted:#86817a; --frame:#5fb391; --gold:#c9a55a; --line:#222; --chrome:#0a0a0a; --hl:rgba(201,165,90,.28); --tint:rgba(95,179,145,.10); --lr:rgba(95,179,145,.16); --pl:rgba(95,179,145,.26); color-scheme:dark}
 :root[data-theme="dark"]{--bg:#12140f; --paper:#1c1e18; --ink:#ece6d6; --muted:#9a9483; --frame:#4fa286; --gold:#c9a55a; --line:#33352c; --chrome:#181a14; --hl:rgba(214,172,80,.30); --tint:rgba(79,162,134,.12); --lr:rgba(79,162,134,.20); --pl:rgba(79,162,134,.30); color-scheme:dark}
+/*PANELS-LIGHT 1.85: الداكن والليلي للصفحة فقط*/
+:root[data-theme="dark"] :is(#sheet,.ovl,.act,.aud,.cont,.hzb,.asb,.home,.gd,.toast),:root[data-theme="black"] :is(#sheet,.ovl,.act,.aud,.cont,.hzb,.asb,.home,.gd,.toast){--bg:#e9e4d6; --paper:#fbf7ec; --ink:#1d1a14; --muted:#6c6555; --frame:#1f5c4a; --gold:#b08a3c; --line:#d8cfb8; --chrome:#f4efe2; --hl:rgba(196,150,50,.30); --tint:rgba(31,92,74,.08); --lr:rgba(31,92,74,.13); --pl:rgba(31,92,74,.20); color-scheme:light; color:var(--ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme]) :is(#sheet,.ovl,.act,.aud,.cont,.hzb,.asb,.home,.gd,.toast){--bg:#e9e4d6; --paper:#fbf7ec; --ink:#1d1a14; --muted:#6c6555; --frame:#1f5c4a; --gold:#b08a3c; --line:#d8cfb8; --chrome:#f4efe2; --hl:rgba(196,150,50,.30); --tint:rgba(31,92,74,.08); --lr:rgba(31,92,74,.13); --pl:rgba(31,92,74,.20); color-scheme:light; color:var(--ink)}}
 html,body{height:100%;overscroll-behavior:none}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);direction:rtl;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -262,6 +265,7 @@ html{overflow-x:hidden}
 body.ui-l .zm .zv{display:none}
 body:not(.ui-l) .zm .zv{display:block}
 body.ui-l .nv span{white-space:nowrap}
+html.nolbl .nv span{display:none}html.nolbl .nv{padding:7px 4px}
 .ntb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 8px 10px}
 .ntb button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:12px;color:var(--frame)}
 .ntb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -419,6 +423,19 @@ body.ui-l .nv span{white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){.tfb.sr{animation:tfsr .22s ease-out}.tfb.sl{animation:tfsl .22s ease-out}
 @keyframes tfsr{from{opacity:.2;transform:translateX(-28px)}to{opacity:1;transform:none}}@keyframes tfsl{from{opacity:.2;transform:translateX(28px)}to{opacity:1;transform:none}}}
 .seg.s4{grid-template-columns:repeat(4,1fr);gap:6px}.seg.s4 button{padding:12px 2px}.seg.s4 b{font-size:13px}
+/* 1.91: a compact top bar, so the page gets the room: the surah name stays on one line,
+   the version sits small in the corner above the buttons, less padding */
+.bar.top{padding-block:3px;align-items:center}
+.bar.top .sname{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px;line-height:1.3}
+.bar.top .sname::after{display:inline-block;vertical-align:.12em}
+.bar.top .meta{font-size:11.5px;line-height:1.3}
+.bar.top .gw{position:relative;padding-top:10px;gap:0}
+.bar.top .bver{position:absolute;top:0;left:0;font-size:9.5px;padding-left:4px}
+.bar.top .grp{gap:2px}
+.bar.top .grp .ib{width:34px;height:34px;min-width:34px;padding:0}
+.bar.top .ib svg{width:20px;height:20px}
+.bar.top .wbal{height:28px;font-size:14px;line-height:28px;min-width:40px;padding:0 7px}
+body.ui-l .bar.top>*{zoom:min(var(--uiz),1.15)}
 </style></head><body>
 
 <div class="bar top"><i id="hprog"></i>
@@ -486,10 +503,12 @@ body.ui-l .nv span{white-space:nowrap}
       <div class="og"><div class="ol">التمرير التلقائي</div>
       <div class="spd"><button class="ib" id="asM" aria-label="دقائق أقل (أسرع)">−</button><div><b id="asV"></b><small>دقيقة لكل صفحة</small></div><button class="ib" id="asP" aria-label="دقائق أكثر (أبطأ)">+</button></div>
       <button class="wide" id="asGo">بدء التمرير التلقائي</button>
+      <small class="ash" style="display:block;color:var(--muted);font-size:.78rem;line-height:1.5;margin-top:6px">أثناء التمرير: لمسة على الصفحة توقفه مؤقتًا، ولمسة أخرى تستأنفه. والضغط المطوّل على آية يفتح خياراتها، ثم تستأنف بلمسة.</small>
       </div>
       <div class="og"><div class="ol">الصفحة</div>
       <label class="sw"><span><b>ملء الشاشة بالصفحة</b><small>تمتد الصفحة إلى أسفل الشاشة فلا يبقى فراغ، وتتباعد السطور قليلًا دون تغيير حجم الخط</small></span><input type="checkbox" id="fillT"><i></i></label>
       <label class="sw"><span><b>إبقاء الشاشة مضاءة</b><small>لا تنطفئ الشاشة أثناء القراءة</small></span><input type="checkbox" id="wakeT"><i></i></label>
+        <label class="sw"><span><b>أسماء أزرار الشريط السفلي</b><small>الفهرس، الاستماع، الورد، الخيارات تحت رموزها. أطفئها لتبقى الرموز وحدها فيقصر الشريط وتكبر الصفحة</small></span><input type="checkbox" id="nlT"><i></i></label>
         <label class="sw"><span><b>خط أوضح وأكبر</b><small>تضيق الهوامش الجانبية فيكبر خط المصحف، ويصبح أعرض قليلًا. أطفئه للعودة إلى الشكل الأصلي</small></span><input type="checkbox" id="boldT"><i></i></label>
         <label class="sw"><span><b>قفل التكبير</b><small>يمنع تكبير الصفحة أو تصغيرها دون قصد، بالأصابع أو بأزرار − و+ أسفل الشاشة. ولقفله أو فتحه بسرعة: اضغط مطولًا على شريط التكبير أسفل الشاشة.</small></span><input type="checkbox" id="zlT"><i></i></label>
         <label class="sw"><span><b>رسالة التنبيه عند القفل</b><small>تظهر ٥ ثوانٍ حين تحاول التكبير والقفل مفعّل، لتذكّرك بطريقة فتحه. أطفئها لإخفائها.</small></span><input type="checkbox" id="zmT"><i></i></label>
@@ -511,7 +530,7 @@ body.ui-l .nv span{white-space:nowrap}
       </div>
       <div class="og">
       <label class="sw"><span><b>فلتر الضوء الأزرق</b><small>طبقة دافئة فوق الشاشة لراحة العين ليلًا</small></span><input type="checkbox" id="blT"><i></i></label>
-      <div class="rngw" id="blW"><small>خفيف</small><input type="range" id="blR" min="10" max="60" step="5" aria-label="قوة الفلتر"><small>قوي</small></div>
+      <div class="rngw" id="blW"><small>خفيف</small><input type="range" id="blR" min="10" max="60" step="5" aria-label="قوة الفلتر"><small>قوي</small><b id="blP" style="min-width:3em;text-align:center;color:var(--frame);font-weight:700">30%</b></div>
       </div>
       <div class="og"><div class="ol">شاشة البداية</div>
         <label class="sw"><span><b>إظهارها عند فتح التطبيق</b><small>صفحة ترحيب فيها متابعة القراءة وورد اليوم وآية اليوم</small></span><input type="checkbox" id="homeT"><i></i></label>
@@ -756,7 +775,7 @@ body.ui-l .nv span{white-space:nowrap}
 </div>
 <div class="toast" id="toast"></div>
 
-<script>/*APP_VERSION*/window.APP_VERSION="1.81";/*END*/
+<script>/*APP_VERSION*/window.APP_VERSION="1.92";/*END*/
 document.querySelectorAll("[data-ver]").forEach(e=>e.textContent="الإصدار "+window.APP_VERSION.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(".","٫"))</script>
 <script src="data.js"></script>
 <script>
@@ -890,10 +909,10 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if
 applyTheme();
 
 function fitMeta(){const m=$('meta'),b=m.closest('.bar'),pg=cur;if(!pg)return;
-  b.classList.remove('tight');m.textContent=`الجزء ${ar(juzAt(pg))} · ${hizbLabel(pg)} · صفحة ${ar(pg)}`;
+  b.classList.remove('tight');m.textContent=`الجزء ${ar(juzAt(pg))} · صفحة ${ar(pg)}`;
   const over=()=>m.scrollWidth>m.clientWidth+1;
   if(over())b.classList.add('tight');
-  if(over())m.textContent=`ج ${ar(juzAt(pg))} · ${hizbLabel(pg)} · ص ${ar(pg)}`;
+  if(over())m.textContent=`ج ${ar(juzAt(pg))} · صفحة ${ar(pg)}`;
   if(over())m.textContent=`الجزء ${ar(juzAt(pg))} · صفحة ${ar(pg)}`;
   if(over())m.textContent=`ج ${ar(juzAt(pg))} · ص ${ar(pg)}`}
 addEventListener('resize',()=>{if(typeof fitMeta==='function')fitMeta()});
@@ -1184,7 +1203,9 @@ view.addEventListener('touchcancel',()=>{if(lp){clearTimeout(lp.tm);if(lp.fired)
 let lpFired=0;
 view.addEventListener('contextmenu',e=>{const sp=verseAt(e.target,e.clientX,e.clientY);if(sp||e.target.closest('.page'))e.preventDefault();
   if(sp&&Date.now()-lpFired>800&&!(lp&&lp.fired))selectVerse(+sp.dataset.v)});
-view.addEventListener('click',e=>{if(Date.now()-lpFired<600)return;if(selV>=0&&!e.target.closest('.sel')){clearSel();return}
+view.addEventListener('click',e=>{if(Date.now()-lpFired<600)return;
+  if(as.on&&!hifz&&(e.target.closest('.page')||e.target===view||e.target===stage)){if(selV>=0)clearSel();asTapToggle();return}
+  if(selV>=0&&!e.target.closest('.sel')){clearSel();return}
   if(hifz){const pe=e.target.closest('.page');if(pe)revealNext(pe,'w');return}
   if(e.target.closest('.page')||e.target===view||e.target===stage)toggleImm()});
 
@@ -1551,6 +1572,7 @@ function wirdAdvance(p){wird.pos=Math.min(604,p);wird.log[wird.day]=(wird.log[wi
 // the last-read marker moves the wird forward: every page BEFORE the marked page counts as read; the marked page itself stays unread
 const lrPage=()=>lastRead>=0?QDATA.vp[lastRead]:0;
 function syncWirdLr(fromMark){if(!wird||lastRead<0)return false;wirdRoll();const mp=lrPage(),p=Math.min(604,mp-1);
+  if(p>wird.pos&&!fromMark){wird.pos=p;wird.dayPos=p;rebase();saveWird();remText();return true}
   if(p>wird.pos){const n=p-wird.pos;wird.log[wird.day]=(wird.log[wird.day]||0)+n;wird.pos=p;saveWird();remText();return true}
   // placing the mark EARLIER corrects a mistake: the wird goes back to the mark, and the extra pages leave today's log
   if(fromMark&&p<wird.pos){const n=wird.pos-p;wird.log[wird.day]=Math.max(0,(wird.log[wird.day]||0)-n);wird.pos=p;
@@ -1645,12 +1667,12 @@ function renderWird(){
   <div class="og"><div class="wst"><div><b>${ar(Math.max(0,Math.min(100,pct)))}٪</b><span>من الختمة</span></div><div><b>${ar(streak())}</b><span>أيام متتالية</span></div><div><b>${ar(done?0:left)}</b><span>يومًا متبقيًا</span></div></div></div>
   <div class="og">${done?'<button class="wide" id="wNew">ابدأ ختمة جديدة</button>':`<button class="wide" id="wGo">${dayDone?'تابع القراءة':'اذهب إلى وردي'} · صفحة ${ar(Math.min(604,wird.pos+1))}</button>${dayDone?'':'<button class="wide alt" id="wMark">أتممت ورد اليوم</button>'}`}
     <small class="hint">تُحسب الصفحة مقروءة عندما تنتقل منها إلى التالية بعد قراءتها، أو تبقى عليها دقيقة تقريبًا. والصفحة التي عليها علامة وقف الورد تبقى غير مقروءة حتى تنتقل منها إلى التالية.${wird.rem?' التذكير اليومي: '+ar(wird.rem):''}</small></div>
-  <div class="og"><div class="wrow"><button class="wide alt" id="wEdit">تعديل الخطة</button><button class="wide alt" id="wEnd">إنهاء الخطة</button></div></div>`;
+  <div class="og"><div class="wrow"><button class="wide alt" id="wEdit">تعديل الخطة</button><button class="wide alt" id="wEnd">إنهاء الخطة</button></div><small class="hint">إنهاء الخطة يزيل معها علامة وقف الورد.</small></div>`;
   if($('wGo'))$('wGo').onclick=()=>{$('wird').hidden=true;wirdNextGo()};
   if($('wMark'))$('wMark').onclick=()=>{const n=b-wird.pos;if(n>0){wird.log[wird.day]=(wird.log[wird.day]||0)+n;wird.pos=b;saveWird();remText()}renderWird();toast('أتممت ورد اليوم، بارك الله فيك')};
   if($('wNew'))$('wNew').onclick=()=>{wird.pos=0;wird.startPage=1;wird.dayPos=0;wird.start=today();rebase();saveWird();renderWird()};
   $('wEdit').onclick=()=>{wf={by:'p',val:wird.per,from:Math.min(604,wird.pos+1),kind:'keep',rem:wird.rem||'',edit:true};renderWird()};
-  $('wEnd').onclick=e=>{if(e.target.dataset.sure){wird=null;store.set('mushaf-wird','null');pushWidget();try{syncBal()}catch(x){}applyRem();renderWird();return}e.target.dataset.sure=1;e.target.textContent='اضغط مرة أخرى للتأكيد'};
+  $('wEnd').onclick=e=>{if(e.target.dataset.sure){wird=null;store.set('mushaf-wird','null');lastRead=-1;store.set('mushaf-lr',-1);store.set('mushaf-lrt',Date.now());try{markSel();syncLrB()}catch(x){}pushWidget();try{syncBal()}catch(x){}applyRem();renderWird();toast('أُنهيت الخطة وأُزيلت علامة وقف الورد');return}e.target.dataset.sure=1;e.target.textContent='اضغط مرة أخرى للتأكيد'};
 }
 $('wirdB').onclick=()=>{wf.edit=false;if(!wird)wf={by:'p',val:20,from:1,kind:'first',rem:''};renderWird();$('wird').hidden=false};
 $('wirdX').onclick=()=>{$('wird').hidden=true};
@@ -1702,9 +1724,12 @@ $('aAuto').onclick=()=>{const v=selV;if(as.on){clearSel();asStop();toast('توق
   if(mode==='v'&&sp){const r=sp.getBoundingClientRect(),vr=view.getBoundingClientRect();view.scrollTop+=r.top-vr.top-12;recAnchor()}
   else if(sp&&zoom>1)sp.scrollIntoView({block:'start'});
   asStart()};
-// touching the page pauses scrolling; it carries on 2 seconds after the finger lifts
+// the finger on the page holds the scrolling while it is down (so a drag is not fought);
+// a tap pauses it and the next tap resumes it (see the page click handler), a long press pauses it too
 view.addEventListener('touchstart',()=>{if(as.on){as.hold=true;clearTimeout(as.resumeT)}},{passive:true});
-view.addEventListener('touchend',()=>{if(as.on){clearTimeout(as.resumeT);as.resumeT=setTimeout(()=>{as.hold=false;as.last=0},2000)}},{passive:true});
+view.addEventListener('touchend',()=>{if(as.on){clearTimeout(as.resumeT);as.resumeT=setTimeout(()=>{as.hold=false;as.last=0},600)}},{passive:true});
+function asTapToggle(){as.paused=!as.paused;as.last=0;asSync();toast(as.paused?'توقّف التمرير مؤقتًا، المس الصفحة للاستئناف':'استُؤنف التمرير')}
+{const sv0=selectVerse;selectVerse=function(v){if(as.on&&!as.paused){as.paused=true;as.last=0;asSync()}return sv0.apply(this,arguments)}}
 // a manual page turn restarts the timer in page-by-page mode
 asSync();
 
@@ -1840,7 +1865,7 @@ $('uzM').onclick=()=>setUiz(-.05);$('uzP').onclick=()=>setUiz(.05);
 
 // ---- blue light filter ----
 let bl=store.get('mushaf-bl')==='1', blS=+(store.get('mushaf-bls')||30);
-function applyBl(){$('blf').hidden=!bl;$('blf').style.opacity=blS/100;$('blT').checked=bl;$('blR').value=blS;$('blW').style.opacity=bl?1:.45}
+function applyBl(){$('blf').hidden=!bl;$('blf').style.opacity=blS/100;$('blT').checked=bl;$('blR').value=blS;$('blP').textContent=blS+'%';$('blW').style.opacity=bl?1:.45}
 $('blT').onchange=e=>{bl=e.target.checked;store.set('mushaf-bl',bl?'1':'0');applyBl()};
 $('blR').oninput=e=>{blS=+e.target.value;store.set('mushaf-bls',blS);if(!bl){bl=true;store.set('mushaf-bl','1')}applyBl()};
 applyUiz();applyBl();
@@ -2000,6 +2025,8 @@ function syncHomeOpts(){$('homeT').checked=homeOn;document.querySelectorAll('#ws
 $('boldT').checked=boldPg;$('boldT').onchange=e=>{boldPg=e.target.checked;store.set('mushaf-bold',boldPg?'1':'0');show(cur,true)};
 $('fillT').checked=fillPg;$('fillT').onchange=e=>{fillPg=e.target.checked;store.set('mushaf-fill',fillPg?'1':'0');show(cur,true)};
 $('zlT').checked=zLock;$('zlT').onchange=e=>setZLock(e.target.checked);
+{let nl=store.get('mushaf-nlbl')!=='0';const ap=()=>{document.documentElement.classList.toggle('nolbl',!nl)};ap();
+  $('nlT').checked=nl;$('nlT').onchange=e=>{nl=e.target.checked;store.set('mushaf-nlbl',nl?'1':'0');ap();dispatchEvent(new Event('resize'));toast(nl?'ستظهر أسماء الأزرار السفلية':'أُخفيت أسماء الأزرار السفلية')}}
 $('zmT').checked=zMsgOn;$('zmT').onchange=e=>{zMsgOn=e.target.checked;store.set('mushaf-zmsg',zMsgOn?'1':'0');toast(zMsgOn?'ستظهر رسالة التنبيه عند القفل':'لن تظهر رسالة التنبيه عند القفل')};
 $('homeT').onchange=e=>{homeOn=e.target.checked;store.set('mushaf-home',homeOn?'1':'0');toast(homeOn?'ستظهر شاشة البداية عند فتح التطبيق':'لن تظهر شاشة البداية عند فتح التطبيق')};
 document.querySelectorAll('#wsCh button').forEach(b=>b.onclick=()=>{weekStart=+b.dataset.ws;store.set('mushaf-ws',weekStart);syncHomeOpts();toast('يبدأ الأسبوع يوم '+b.textContent)});
@@ -2388,7 +2415,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pushWidget
 // ---- user guide: shown once on first launch, reopened from Settings > Tools or the start screen ----
 const GUIDE=[
  ['home','شاشة البداية',`<p>عند فتح البرنامج تظهر بطاقات تساعدك على البدء:</p><ul><li><b>أكمل وردك</b>: يأخذك إلى الموضع الذي توقفت عنده.</li><li><b>ورد اليوم</b> و<b>آية اليوم</b> و<b>ختمة الاستماع</b> و<b>ختمة التدبّر</b>.</li><li><b>الاختصارات</b> أعلى الشاشة: الفهرس والبحث والعلامات والملاحظات.</li><li>زر الإعدادات أعلى الشاشة لاختيار البطاقات، أو إخفاء الشاشة كلها.</li></ul>`],
- ['read','القراءة والتنقّل',`<ul><li><b>اسحب يمينًا أو يسارًا</b> لتقليب الصفحات: تكفي حركة قصيرة لتنقلب، فتدخل الصفحة الجديدة فوق الحالية وهي تتراجع للخلف. وإذا غيّرت رأيك فأرجع إصبعك قبل رفعه فتبقى الصفحة مكانها. ومن الخيارات ← القراءة تختار سرعة التقليب (سريع، متوسط، بطيء، بطيء جدًا) وتأثير الانتقال (مع تأثير أو بدونه). ويمكنك جعلها تمريرًا للأعلى من الخيارات.</li><li><b>اسم السورة</b> أعلى الصفحة يفتح الفهرس، والخط الذهبي تحته يبيّن موضعك من المصحف. وبعد أي انتقال بعيد يظهر زر <b>رجوع</b> يعيدك إلى صفحتك السابقة.</li><li>في خيارات الآية سهمان للانتقال إلى <b>الآية السابقة والتالية</b> دون إغلاقها. وفي التفسير اسحب يمينًا أو يسارًا للانتقال إلى تفسير الآية التالية أو السابقة.</li><li>زر <b>الورد</b> أسفل الشاشة يجمع الختمات الثلاث في تبويبات: ختمة التلاوة، وختمة الاستماع، وختمة التدبّر.</li><li>في الأعلى: اسم السورة والجزء والحزب ورقم الصفحة، ثم أزرار <b>وقف الورد</b> و<b>البحث</b> و<b>علامة الصفحة</b>.</li><li>في الأسفل: <b>الفهرس</b> للسور والأجزاء، و<b>الاستماع</b>، و<b>الورد</b>، و<b>الخيارات</b>، وشريط التكبير.</li></ul>`],
+ ['read','القراءة والتنقّل',`<ul><li><b>اسحب يمينًا أو يسارًا</b> لتقليب الصفحات: تكفي حركة قصيرة لتنقلب، فتدخل الصفحة الجديدة فوق الحالية وهي تتراجع للخلف. وإذا غيّرت رأيك فأرجع إصبعك قبل رفعه فتبقى الصفحة مكانها. ومن الخيارات ← القراءة تختار سرعة التقليب (سريع، متوسط، بطيء، بطيء جدًا) وتأثير الانتقال (مع تأثير أو بدونه). ويمكنك جعلها تمريرًا للأعلى من الخيارات.</li><li><b>اسم السورة</b> أعلى الصفحة يفتح الفهرس، والخط الذهبي تحته يبيّن موضعك من المصحف. وبعد أي انتقال بعيد يظهر زر <b>رجوع</b> يعيدك إلى صفحتك السابقة.</li><li>في خيارات الآية سهمان للانتقال إلى <b>الآية السابقة والتالية</b> دون إغلاقها. وفي التفسير اسحب يمينًا أو يسارًا للانتقال إلى تفسير الآية التالية أو السابقة.</li><li>زر <b>الورد</b> أسفل الشاشة يجمع الختمات الثلاث في تبويبات: ختمة التلاوة، وختمة الاستماع، وختمة التدبّر.</li><li>في الأعلى: اسم السورة والجزء ورقم الصفحة، ثم أزرار <b>وقف الورد</b> و<b>البحث</b> و<b>علامة الصفحة</b>.</li><li>في الأسفل: <b>الفهرس</b> للسور والأجزاء، و<b>الاستماع</b>، و<b>الورد</b>، و<b>الخيارات</b>، وشريط التكبير.</li></ul>`],
  ['act','اضغط مطوّلًا على أي آية',`<p>تُحدَّد الآية وتظهر قائمة فيها:</p><ul><li><b>استماع</b> من هذه الآية، و<b>تفسير</b> (المختصر والسعدي وابن كثير وغيرها).</li><li><b>نسخ</b> و<b>مشاركة</b> نص الآية.</li><li><b>ملاحظة</b> تكتبها على الآية، و<b>علامة</b> تحفظها في علاماتك.</li><li><b>وقف الورد</b>: لتعرف أين توقفت في وردك، و<b>وقف ملوّن</b> لقراءة مستقلة كسورة تحفظها، و<b>تدبّر</b> إذا بدأت ختمة تدبّر.</li></ul>`],
  ['wird','الورد اليومي وعلامة وقف الورد',`<ul><li>من زر <b>الورد</b> حدّد عدد الصفحات يوميًا أو مدة الختمة، ويذكّرك البرنامج كل يوم.</li><li>تُحسب الصفحة مقروءة عندما تنتقل منها إلى التالية بعد قراءتها.</li><li>ضع <b>علامة وقف الورد</b> على الآية التي توقفت عندها، فتُحسب كل الصفحات قبلها فورًا. وهذا مفيد إذا قرأت من مصحف ورقي.</li><li>إذا وضعت وقف الورد بعيدًا بالخطأ فتقدّم وردك، فانقله إلى الآية الصحيحة قبله، فيرجع وردك إليها وتُحذف الصفحات الزائدة من حساب اليوم.</li><li><b>أدوات الشاشة الرئيسية (ودجت)</b>: اضغط مطوّلًا على مكان فارغ في شاشة الهاتف ← الأدوات (Widgets) ← المصحف الشريف، واختر منها: ورد اليوم، أو عدّاد الورد، أو آية وتذكير، أو تقدّم الختمة، أو رصيد الورد (مربع بشكل الأيقونة فيه الرقم فقط). ويظهر فيها رصيد وردك: ‎-4 للباقي، و0 إذا تم الورد، و‎+6 للزيادة. والضغط على أيٍّ منها يفتح المصحف على وردك.</li><li><b>خط الودجت</b>: لكل ودجت خطها وحجمه وسماكته ولون رقمها. تختارها عند إضافة الودجت، أو لاحقًا من الخيارات ← الخطوط ← خط الودجت.</li><li><b>رصيد الورد</b> يظهر أيضًا أعلى الصفحة بجانب الأزرار بالطريقة نفسها، والضغط عليه يفتح الورد.</li><li><b>علامات الوقف الملوّنة</b>: زر الشريطين أعلى الصفحة، ستة ألوان لكل لون علامة مستقلة عن وقف الورد.</li></ul>`],
  ['aud','الاستماع',`<ul><li>اختر القارئ من أكثر من ٤٠ قارئًا. <b>اضغط مطوّلًا</b> على القارئ لإضافته إلى <b>المفضّلين</b> في أعلى القائمة (حتى ٤).</li><li>غيّر <b>سرعة التلاوة</b>، وكرّر الآية أو المقطع للحفظ.</li><li>تتحرك الصفحة مع القارئ لتبقى الآية أمامك، وتستمر التلاوة والشاشة مقفلة.</li><li>نزّل السورة، أو <b>القرآن كاملًا</b> بصوت قارئك، لتسمعه بدون إنترنت.</li></ul>`],
