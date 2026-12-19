@@ -491,10 +491,19 @@ html.nolbl .nav .nv svg{padding:7px}
 /* 2.01: zoom percentage always shown */
 body.ui-l .zm .zv{display:block;min-width:0;padding:0 1px;font-size:12px}
 body.ui-l .zm .ib{min-width:26px}
+/* 2.02: the Companions' seven-part khatma */
+.wtabs{grid-template-columns:repeat(2,1fr)}
+.shl{display:flex;flex-direction:column;gap:6px}
+.shl button{direction:rtl;display:flex;align-items:center;gap:10px;text-align:right;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:9px 12px}
+.shl button.now{border-color:var(--frame);background:var(--tint)}
+.shl .ln{font-style:normal;width:32px;height:32px;padding:0;margin:0;position:static;border-radius:10px;display:grid;place-items:center;place-content:center;font-family:var(--f-ui);font-weight:700;font-size:16px;line-height:1;color:#fff;background:linear-gradient(135deg,var(--frame),color-mix(in srgb,var(--frame) 55%,#3CB98A));flex:none}
+.shl .lt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.shl .lt b{font-size:14px;color:var(--ink)}.shl .lt small{font-size:calc(11px*var(--lsz,1));color:var(--muted);font-family:var(--f-list,inherit)}
+.shl .ld2{font-size:12px;color:var(--muted);white-space:nowrap}.shl .ok{color:var(--frame);font-weight:700}
 </style></head><body>
 
 <div class="bar top"><i id="hprog"></i>
-  <div class="ttl" id="ttlB" role="button" aria-label="فتح الفهرس"><div class="sname" id="sname">الفاتحة</div><div class="meta" id="meta">الجزء ١ · صفحة ١</div></div>
+  <div class="ttl" id="ttlB" role="button" aria-label="فتح الفهرس"><div class="sname" id="sname">الفاتحة</div><div class="meta" id="meta">الجزء 1 · صفحة 1</div></div>
   <div class="gw"><div class="bver" data-ver></div>
   <div class="grp">
     <button class="wbal" id="wBal" hidden aria-label="رصيد الورد اليوم"></button>
@@ -523,7 +532,7 @@ body.ui-l .zm .ib{min-width:26px}
     </div>
     <form class="go" id="qF" hidden><input id="qI" type="search" placeholder="ابحث عن كلمة في القرآن" autocomplete="off"></form>
     <div class="qc" id="qc" hidden></div>
-    <form class="go" id="goF"><input id="goI" type="number" inputmode="numeric" min="1" max="604" placeholder="رقم الصفحة ١–٦٠٤"><button>انتقال</button></form>
+    <form class="go" id="goF"><input id="goI" type="number" inputmode="numeric" min="1" max="604" placeholder="رقم الصفحة 1–604"><button>انتقال</button></form>
     <div class="list" id="list"></div>
   </div>
 </div>
@@ -561,17 +570,17 @@ body.ui-l .zm .ib{min-width:26px}
       <small class="ash" style="display:block;color:var(--muted);font-size:.78rem;line-height:1.5;margin-top:6px">أثناء التمرير: لمسة على الصفحة توقفه مؤقتًا، ولمسة أخرى تستأنفه. والضغط المطوّل على آية يفتح خياراتها، ثم تستأنف بلمسة.</small>
       </div>
       <div class="og"><div class="ol">ملء الشاشة</div>
-      <div class="seg s3" id="barsG"><button data-bars="auto"><b>الوضع الحالي</b><small>تختفي الأشرطة أثناء القراءة</small></button><button data-bars="full"><b>ملء الشاشة</b><small>تختفي معها أشرطة الجوال أيضًا</small></button><button data-bars="keep"><b>ظاهرة دائمًا</b><small>لا تختفي الأشرطة</small></button></div>
-      <small class="hint">في التقليب الجانبي تختفي الأشرطة عند تقليب الصفحة وتعود بلمس الصفحة، وفي التمرير للأعلى تختفي بالتمرير للأسفل وتعود بالتمرير للأعلى أو بلمس الصفحة.</small>
-      <label class="sw" id="webFsRow" hidden><span><b>إخفاء شريط المتصفح</b><small>في الموقع: أول لمسة على الصفحة تخفي شريط المتصفح وشريط الجوال، ويعودان بزر الرجوع.</small></span><input type="checkbox" id="webFsT"><i></i></label>
+      <div class="seg" id="barsG" style="grid-template-columns:1fr 1fr"><button data-bars="tap"><b>باللمس</b><small>لمس الصفحة يخفي المفاتيح وأشرطة الجوال ويعيدها</small></button><button data-bars="auto"><b>أثناء القراءة</b><small>تختفي بالتمرير للأسفل وبتقليب الصفحة</small></button><button data-bars="full"><b>ملء الشاشة</b><small>كأثناء القراءة، وتختفي أشرطة الجوال أيضًا</small></button><button data-bars="keep"><b>ظاهرة دائمًا</b><small>لا تختفي المفاتيح</small></button></div>
+      <small class="hint">الافتراضي «باللمس»: المس الصفحة لإخفاء المفاتيح ولمسة أخرى لإظهارها. «أثناء القراءة» و«ملء الشاشة» تخفيانها بالتمرير للأسفل أو بتقليب الصفحة، وتعود بالتمرير للأعلى أو بلمس الصفحة.</small>
+      <label class="sw" id="webFsRow" hidden><span><b>إخفاء شريط المتصفح</b><small>في الموقع: أول لمسة على الصفحة تخفي شريط المتصفح وشريط الجوال، ويعودان بمفتاح الرجوع.</small></span><input type="checkbox" id="webFsT"><i></i></label>
       </div>
       <div class="og"><div class="ol">الصفحة</div>
       <label class="sw"><span><b>ملء الشاشة بالصفحة</b><small>تمتد الصفحة إلى أسفل الشاشة فلا يبقى فراغ، وتتباعد السطور قليلًا دون تغيير حجم الخط</small></span><input type="checkbox" id="fillT"><i></i></label>
       <label class="sw"><span><b>إبقاء الشاشة مضاءة</b><small>لا تنطفئ الشاشة أثناء القراءة</small></span><input type="checkbox" id="wakeT"><i></i></label>
-        <label class="sw"><span><b>أسماء أزرار الشريط السفلي</b><small>الفهرس، الاستماع، الورد، الخيارات تحت رموزها. أطفئها لتبقى الرموز وحدها فيقصر الشريط وتكبر الصفحة</small></span><input type="checkbox" id="nlT"><i></i></label>
+        <label class="sw"><span><b>أسماء مفاتيح الشريط السفلي</b><small>الفهرس، الاستماع، الورد، الخيارات تحت رموزها. أطفئها لتبقى الرموز وحدها فيقصر الشريط وتكبر الصفحة</small></span><input type="checkbox" id="nlT"><i></i></label>
         <label class="sw"><span><b>خط أوضح وأكبر</b><small>تضيق الهوامش الجانبية فيكبر خط المصحف، ويصبح أعرض قليلًا. أطفئه للعودة إلى الشكل الأصلي</small></span><input type="checkbox" id="boldT"><i></i></label>
-        <label class="sw"><span><b>قفل التكبير</b><small>يمنع تكبير الصفحة أو تصغيرها دون قصد، بالأصابع أو بأزرار − و+ أسفل الشاشة. ولقفله أو فتحه بسرعة: اضغط مطولًا على شريط التكبير أسفل الشاشة.</small></span><input type="checkbox" id="zlT"><i></i></label>
-        <label class="sw"><span><b>رسالة التنبيه عند القفل</b><small>تظهر ٥ ثوانٍ حين تحاول التكبير والقفل مفعّل، لتذكّرك بطريقة فتحه. أطفئها لإخفائها.</small></span><input type="checkbox" id="zmT"><i></i></label>
+        <label class="sw"><span><b>قفل التكبير</b><small>يمنع تكبير الصفحة أو تصغيرها دون قصد، بالأصابع أو بمفاتيح − و+ أسفل الشاشة. ولقفله أو فتحه بسرعة: اضغط مطولًا على شريط التكبير أسفل الشاشة.</small></span><input type="checkbox" id="zlT"><i></i></label>
+        <label class="sw"><span><b>رسالة التنبيه عند القفل</b><small>تظهر 5 ثوانٍ حين تحاول التكبير والقفل مفعّل، لتذكّرك بطريقة فتحه. أطفئها لإخفائها.</small></span><input type="checkbox" id="zmT"><i></i></label>
       </div>
       <div class="og"><div class="ol">الحفظ</div>
       <label class="sw"><span><b>وضع الحفظ</b><small>تُخفى الكلمات، وكل لمسة على الصفحة تكشف الكلمة التالية</small></span><input type="checkbox" id="hzT"><i></i></label>
@@ -609,7 +618,7 @@ body.ui-l .zm .ib{min-width:26px}
     </div>
     <div class="opn" data-op="font" hidden>
       <div class="og"><div class="ol">خط التطبيق</div>
-        <small class="hint">للقوائم والأزرار والإعدادات وشاشة البداية. مستقل عن خط المصحف وخط التفسير.</small>
+        <small class="hint">للقوائم والمفاتيح والإعدادات وشاشة البداية. مستقل عن خط المصحف وخط التفسير.</small>
         <div class="fl" id="ufList"></div>
         <div class="spd"><button class="ib" id="uzM" aria-label="تصغير خط التطبيق">−</button><div><b id="uzV"></b><small>حجم خط التطبيق</small></div><button class="ib" id="uzP" aria-label="تكبير خط التطبيق">+</button></div>
       </div>
@@ -619,7 +628,7 @@ body.ui-l .zm .ib{min-width:26px}
         <div class="fl" id="lfList"></div>
       </div>
       <div class="og"><div class="ol">خط القرآن عند التكبير</div>
-        <small class="hint">يظهر الخط الذي تختاره عندما تكبّر الصفحة أكثر من ١٠٠٪. في الحجم الطبيعي تبقى الصفحة بخط المصحف الأصلي وترتيب أسطره.</small>
+        <small class="hint">يظهر الخط الذي تختاره عندما تكبّر الصفحة أكثر من 100%. في الحجم الطبيعي تبقى الصفحة بخط المصحف الأصلي وترتيب أسطره.</small>
         <div class="fl" id="qfList"></div>
         <div class="spd"><button class="ib" id="fzM" aria-label="تصغير">−</button><div><b id="fzV"></b><small>حجم التكبير</small></div><button class="ib" id="fzP" aria-label="تكبير">+</button></div>
       </div>
@@ -646,7 +655,7 @@ body.ui-l .zm .ib{min-width:26px}
       <div class="og"><div class="ol">القراءة بدون إنترنت</div>
         <button class="wide" id="fdB">تنزيل صفحات المصحف كلها</button>
         <div class="dlp" id="fdP" hidden><div class="bar2"><i id="fdBar"></i></div><span id="fdT"></span></div>
-        <small class="hint" id="fdH">يحفظ صفحات المصحف الـ٦٠٤ في الجوال (نحو ٩٥ ميغابايت) فتقرأ دون إنترنت. والتفاسير محفوظة في البرنامج أصلًا. ولتنزيل التلاوات: نافذة الاستماع ← بدون إنترنت.</small></div>
+        <small class="hint" id="fdH">يحفظ صفحات المصحف الـ604 في الجوال (نحو 95 ميغابايت) فتقرأ دون إنترنت. والتفاسير محفوظة في البرنامج أصلًا. ولتنزيل التلاوات: نافذة الاستماع ← بدون إنترنت.</small></div>
       <div class="og"><div class="ol">النسخة الاحتياطية</div>
         <div class="wrow"><button class="wide" id="bkSave">حفظ نسخة احتياطية</button><button class="wide alt" id="bkLoad">استعادة نسخة</button></div>
         <small class="hint">ملف واحد يحفظ كل ما في البرنامج: العلامات، ووقف الورد، والورد اليومي وسجلّه، وختمة الاستماع، وختمة التدبّر وملاحظاتها، والملاحظات، والقرّاء المفضّلين، والإعدادات كلها. احفظه في مكان آمن لتستعيده بعد تغيير الهاتف أو حذف البرنامج. التلاوات المنزّلة لا تدخل فيه لكبر حجمها.</small></div>
@@ -715,10 +724,10 @@ body.ui-l .zm .ib{min-width:26px}
         <div class="lkp"><div class="lb" id="lkT"></div><div class="dlp"><div class="bar2"><i id="lkBar"></i></div><span id="lkPc"></span></div><div class="ls" id="lkS"></div></div>
         <button class="wide" id="lkGo"></button>
         <div class="wrow"><select id="lkFrom" aria-label="ابدأ ختمة الاستماع من"></select><button class="wide alt" id="lkReset">ابدأ من الفاتحة</button></div>
-        <small class="hint">ختمة الاستماع مستقلة تمامًا: لا يتقدّم موضعها إلا حين تستمع من خلال هذا الزر، ولا يتأثر بسماعك أي آية أو سورة من مكان آخر. تُتلى الآيات متتابعة بلا تكرار حتى آخر المصحف.</small>
+        <small class="hint">ختمة الاستماع مستقلة تمامًا: لا يتقدّم موضعها إلا حين تستمع من خلال هذا المفتاح، ولا يتأثر بسماعك أي آية أو سورة من مكان آخر. تُتلى الآيات متتابعة بلا تكرار حتى آخر المصحف.</small>
       </div>
       <div class="og" id="rcFavBox"><div class="ol">القرّاء المفضّلون</div><div class="rl" id="rcFav"></div></div>
-      <div class="og"><div class="ol" id="rcAllT">القارئ</div><small class="hint" id="rcHint">اضغط مطوّلًا على أي قارئ لإضافته إلى المفضّلين (حتى ٤)، فيظهر في أعلى القائمة.</small><div class="rl" id="rcList"></div></div>
+      <div class="og"><div class="ol" id="rcAllT">القارئ</div><small class="hint" id="rcHint">اضغط مطوّلًا على أي قارئ لإضافته إلى المفضّلين (حتى 4)، فيظهر في أعلى القائمة.</small><div class="rl" id="rcList"></div></div>
       <div class="og"><div class="ol">سرعة التلاوة</div><div class="chips" id="spd"></div></div>
       <div class="og"><div class="ol">تكرار كل آية</div><div class="chips" id="repA"></div></div>
       <div class="og"><div class="ol">التلاوة إلى</div>
@@ -739,8 +748,9 @@ body.ui-l .zm .ib{min-width:26px}
 <div id="wird" class="ovl" hidden>
   <div class="sh" role="dialog" aria-label="الورد اليومي">
     <div class="oh"><span>الورد والختمات</span><button class="ib" id="wirdX" aria-label="إغلاق">✕</button></div>
-    <div class="wtabs" role="tablist"><button data-wt="r" role="tab">ختمة التلاوة</button><button data-wt="l" role="tab">ختمة الاستماع</button><button data-wt="t" role="tab">ختمة التدبّر</button></div>
+    <div class="wtabs" role="tablist"><button data-wt="r" role="tab">ختمة التلاوة</button><button data-wt="l" role="tab">ختمة الاستماع</button><button data-wt="t" role="tab">ختمة التدبّر</button><button data-wt="s" role="tab">تحزيب الصحابة</button></div>
     <div class="sbody" id="wirdB2"></div>
+    <div class="sbody" id="shzB" hidden></div>
     <div class="sbody" id="lkB3" hidden></div>
     <div class="sbody" id="tdB" hidden></div>
   </div>
@@ -782,7 +792,7 @@ body.ui-l .zm .ib{min-width:26px}
   <div class="sh" role="dialog" aria-label="علامات الوقف الملوّنة">
     <div class="oh"><span>علامات الوقف الملوّنة</span><button class="ib" id="stX" aria-label="إغلاق">✕</button></div>
     <div class="sbody"><div class="og"><small class="hint" id="stHint"></small><div id="stL" class="stl"></div>
-      <small class="hint">لكل لون علامة واحدة تتابع بها قراءة مستقلة، مثل سورة الكهف يوم الجمعة أو سورة تحفظها، ولا تؤثر في وقف الورد ولا في حساب وردك. ويمكنك تسمية أي علامة بزر «+ اسم». ولنقل علامة إلى موضع آخر: احذفها بزر ✕ ثم ضعها من جديد.</small></div></div>
+      <small class="hint">لكل لون علامة واحدة تتابع بها قراءة مستقلة، مثل سورة الكهف يوم الجمعة أو سورة تحفظها، ولا تؤثر في وقف الورد ولا في حساب وردك. ويمكنك تسمية أي علامة بمفتاح «+ اسم». ولنقل علامة إلى موضع آخر: احذفها بمفتاح ✕ ثم ضعها من جديد.</small></div></div>
   </div>
 </div>
 <div id="bk" class="ovl" hidden>
@@ -810,7 +820,7 @@ body.ui-l .zm .ib{min-width:26px}
     <div class="sbody"><div class="og">
       <div class="cr"><b>الحقوق والتواصل</b><p>إعداد التطبيق: za_1438. للتواصل وإرسال الاقتراحات والملاحظات عبر تيليقرام.</p><div class="crl"><a href="https://t.me/za_1438" target="_blank" rel="noopener">تيليقرام: za_1438@</a></div></div>
       <p class="crin">جزى الله خيرًا كل من خدم كتابه. هذا التطبيق مبني على جهود هذه الجهات، ونصوصها وخطوطها وتلاواتها ملك لأصحابها.</p>
-      <div class="cr"><b>صفحات المصحف</b><p>خطوط مصحف المدينة النبوية (الإصدار الثاني QPC V2) وخط البسملة، من إنتاج مجمع الملك فهد لطباعة المصحف الشريف.</p><div class="crl"><a href="https://qurancomplex.gov.sa/" target="_blank" rel="noopener">مجمع الملك فهد</a><a href="https://qul.tarteel.ai/" target="_blank" rel="noopener">مكتبة QUL</a></div></div><div class="cr"><b>ترتيب الصفحات والأسطر</b><p>مواضع الكلمات في أسطر الصفحات الـ٦٠٤ لمصحف المدينة.</p><div class="crl"><a href="https://github.com/zonetecde/mushaf-layout" target="_blank" rel="noopener">mushaf-layout</a></div></div><div class="cr"><b>نص القرآن الكريم</b><p>النص المستخدم في البحث والنسخ، من مشروع تنزيل، دون تعديل.</p><div class="crl"><a href="https://tanzil.net/" target="_blank" rel="noopener">مشروع تنزيل</a><a href="https://github.com/risan/quran-json" target="_blank" rel="noopener">quran-json</a></div></div><div class="cr"><b>الأرباع والأحزاب والسجدات</b><p>بيانات مواضع الأرباع والسجدات.</p><div class="crl"><a href="https://github.com/fawazahmed0/quran-api" target="_blank" rel="noopener">quran-api</a></div></div><div class="cr"><b>التفاسير ومعاني الكلمات</b><p>المختصر في التفسير (مركز تفسير للدراسات القرآنية)، وتفسير السعدي، وتفسير ابن كثير، والميسر في غريب القرآن.</p><div class="crl"><a href="https://github.com/spa5k/tafsir_api" target="_blank" rel="noopener">tafsir_api</a><a href="https://tafsir.net/" target="_blank" rel="noopener">مركز تفسير</a><a href="https://quran.com/" target="_blank" rel="noopener">Quran.com</a></div></div><div class="cr"><b>أسباب النزول</b><p>كتاب «أسباب النزول» لأبي الحسن الواحدي، من مجموعة OpenITI، وأصله من المكتبة الشاملة. رُبطت كل رواية بآيتها آليًا، فقد يقع خطأ في الربط.</p><div class="crl"><a href="https://github.com/OpenITI" target="_blank" rel="noopener">OpenITI</a><a href="https://shamela.ws/" target="_blank" rel="noopener">المكتبة الشاملة</a></div></div><div class="cr"><b>التلاوات الصوتية</b><p>تلاوات القرّاء آية آية، تُحمَّل من الموقع عند الاستماع. الحقوق محفوظة للقرّاء وأصحاب التسجيلات.</p><div class="crl"><a href="https://everyayah.com/" target="_blank" rel="noopener">EveryAyah</a></div></div><div class="cr"><b>خطوط الكتابة</b><p>أميري، وأميري قرآن، وشهرزاد، ونوتو نسخ، ونوتو كوفي، والقاهرة، وتجوال، ولطيف، ومركزي. جميعها برخصة SIL Open Font License.</p><div class="crl"><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></div></div>
+      <div class="cr"><b>صفحات المصحف</b><p>خطوط مصحف المدينة النبوية (الإصدار الثاني QPC V2) وخط البسملة، من إنتاج مجمع الملك فهد لطباعة المصحف الشريف.</p><div class="crl"><a href="https://qurancomplex.gov.sa/" target="_blank" rel="noopener">مجمع الملك فهد</a><a href="https://qul.tarteel.ai/" target="_blank" rel="noopener">مكتبة QUL</a></div></div><div class="cr"><b>ترتيب الصفحات والأسطر</b><p>مواضع الكلمات في أسطر الصفحات الـ604 لمصحف المدينة.</p><div class="crl"><a href="https://github.com/zonetecde/mushaf-layout" target="_blank" rel="noopener">mushaf-layout</a></div></div><div class="cr"><b>نص القرآن الكريم</b><p>النص المستخدم في البحث والنسخ، من مشروع تنزيل، دون تعديل.</p><div class="crl"><a href="https://tanzil.net/" target="_blank" rel="noopener">مشروع تنزيل</a><a href="https://github.com/risan/quran-json" target="_blank" rel="noopener">quran-json</a></div></div><div class="cr"><b>الأرباع والأحزاب والسجدات</b><p>بيانات مواضع الأرباع والسجدات.</p><div class="crl"><a href="https://github.com/fawazahmed0/quran-api" target="_blank" rel="noopener">quran-api</a></div></div><div class="cr"><b>التفاسير ومعاني الكلمات</b><p>المختصر في التفسير (مركز تفسير للدراسات القرآنية)، وتفسير السعدي، وتفسير ابن كثير، والميسر في غريب القرآن.</p><div class="crl"><a href="https://github.com/spa5k/tafsir_api" target="_blank" rel="noopener">tafsir_api</a><a href="https://tafsir.net/" target="_blank" rel="noopener">مركز تفسير</a><a href="https://quran.com/" target="_blank" rel="noopener">Quran.com</a></div></div><div class="cr"><b>أسباب النزول</b><p>كتاب «أسباب النزول» لأبي الحسن الواحدي، من مجموعة OpenITI، وأصله من المكتبة الشاملة. رُبطت كل رواية بآيتها آليًا، فقد يقع خطأ في الربط.</p><div class="crl"><a href="https://github.com/OpenITI" target="_blank" rel="noopener">OpenITI</a><a href="https://shamela.ws/" target="_blank" rel="noopener">المكتبة الشاملة</a></div></div><div class="cr"><b>التلاوات الصوتية</b><p>تلاوات القرّاء آية آية، تُحمَّل من الموقع عند الاستماع. الحقوق محفوظة للقرّاء وأصحاب التسجيلات.</p><div class="crl"><a href="https://everyayah.com/" target="_blank" rel="noopener">EveryAyah</a></div></div><div class="cr"><b>خطوط الكتابة</b><p>أميري، وأميري قرآن، وشهرزاد، ونوتو نسخ، ونوتو كوفي، والقاهرة، وتجوال، ولطيف، ومركزي. جميعها برخصة SIL Open Font License.</p><div class="crl"><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></div></div>
       <p class="crin">إن لاحظت خطأ في نص أو تفسير أو ربط آية، فالرجاء التحقق من المصدر الأصلي.</p>
     </div></div>
   </div>
@@ -852,13 +862,15 @@ body.ui-l .zm .ib{min-width:26px}
 </div>
 <div class="toast" id="toast"></div>
 
-<script>/*APP_VERSION*/window.APP_VERSION="2.01";/*END*/
-document.querySelectorAll("[data-ver]").forEach(e=>e.textContent="الإصدار "+window.APP_VERSION.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(".","٫"))</script>
+<script>/*APP_VERSION*/window.APP_VERSION="2.11";/*END*/
+document.querySelectorAll("[data-ver]").forEach(e=>e.textContent="الإصدار "+window.APP_VERSION)</script>
 <script src="data.js"></script>
 <script>
 const D=window.QDATA, P=D.pages, S=D.surahs;
 const JUZ=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
-const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+// interface numbers: 0-9; the mushaf page and the tafsir: 0-9 (arQ)
+const arQ=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ar=n=>String(n);
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
@@ -924,22 +936,26 @@ function build(pg){
   }
   // pad pages that have fewer than 15 rows so line spacing matches
   const rows=d.l.length; if(pg>2&&rows<15){for(let i=rows;i<15;i++){const e=document.createElement('div');e.className='ln';lines.appendChild(e)}}
-  const pn=document.createElement('div');pn.className='pn';pn.textContent=ar(pg);pn.style.fontSize=(W*.04)+'px';el.appendChild(pn);
+  const pn=document.createElement('div');pn.className='pn';pn.textContent=arQ(pg);pn.style.fontSize=(W*.04)+'px';el.appendChild(pn);
   return el;
 }
 
 function fit(el,pg){
   const lines=el.querySelector('.lines'), innerW=lines.clientWidth, lh=lines.clientHeight/15;
-  let fs;
+  let fs,lw=null,mx=0;
   if(pg>2){
-    let mx=0; const probe=document.createElement('span');probe.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;font-family:QP${pg}`;
+    const probe=document.createElement('span');probe.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;font-family:QP${pg}`;
     document.body.appendChild(probe);
-    el.querySelectorAll('.ln').forEach(r=>{if(!r.children.length)return;probe.textContent=r.textContent.replace(/\s+/g,'');mx=Math.max(mx,probe.getBoundingClientRect().width)});
+    lw=new Map();
+    el.querySelectorAll('.ln').forEach(r=>{if(!r.children.length)return;probe.textContent=r.textContent.replace(/\s+/g,'');lw.set(r,probe.getBoundingClientRect().width)});
     probe.remove();
+    const ws=[...lw.values()].sort((a,b)=>a-b),med=ws.length?ws[ws.length>>1]:0;
+    ws.forEach(w=>{if(w<=med*1.06)mx=Math.max(mx,w)});
     fs=mx?100*innerW/(mx*1.035):lh*.6; fs=Math.min(fs,lh*.82);
     if(mx&&fs<lh*.82)ratio=fs/innerW;
   } else fs=(ratio||0.058)*lines.clientWidth*1.12;
   el.querySelectorAll('.ln').forEach(r=>r.style.fontSize=fs+'px');
+  if(lw)lw.forEach((w,r)=>{if(w>mx*1.001)r.style.fontSize=(fs*mx/w)+'px'});
   el.querySelectorAll('.bs').forEach(r=>{r.style.fontSize=(fs*.95)+'px'});
   el.querySelectorAll('.hd').forEach(drawHead);
   return fs;
@@ -1156,7 +1172,8 @@ function flipDone(){
   stage.style.transition='';stage.style.transform='';stage.style.willChange='';stage.style.opacity='';stage.style.transformOrigin='';
   if(f.ok&&f.el){const n=f.n,el=f.el;++token;setHeader(n);stage.style.paddingBottom='';
     stage.replaceChildren(el);if(f.wrap)f.wrap.remove();view.scrollTop=0;
-    [n+1,n-1,n+2].forEach(k=>{if(k>=1&&k<=604)pageFont(k).catch(()=>{})});toast('صفحة '+ar(n))}
+    [n+1,n-1,n+2].forEach(k=>{if(k>=1&&k<=604)pageFont(k).catch(()=>{})});toast('صفحة '+ar(n));
+    if(typeof barsM!=='undefined'&&barsAuto()&&!imm&&!hifz)toggleImm(true)}
   else if(f.wrap)f.wrap.remove()}
 function flipReset(){if(!F)return;if(F.wrap||F.tm||stage.style.transform){clearTimeout(F.tm);if(F.wrap)F.wrap.remove();F={};stage.style.transition='';stage.style.transform='';stage.style.willChange='';stage.style.opacity='';stage.style.transformOrigin=''}}
 
@@ -1313,7 +1330,7 @@ const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 function fmtTf(t,k){
   let h=esc(t);
   if(k==='asbab')h=h.replace(/\s*[\{\[]\s*[0-9][0-9،,\s\-–]*[\}\]]\s*\.?/g,'').replace(/\{([^{}]+)\}/g,'<span class="q">﴿$1﴾</span>');
-  if(k==='saadi')h=h.replace(/\{(\d+)\}/g,(m,n)=>`<span class="an">(${ar(n)})</span>`).replace(/\{([^{}]+)\}/g,'<span class="q">﴿$1﴾</span>');
+  if(k==='saadi')h=h.replace(/\{(\d+)\}/g,(m,n)=>`<span class="an">(${arQ(n)})</span>`).replace(/\{([^{}]+)\}/g,'<span class="q">﴿$1﴾</span>');
   h=h.replace(/﴿([^﴾]*)﴾/g,'<span class="q">﴿$1﴾</span>');
   return h.split(/\n\s*\n/).map(p=>p.startsWith('■ ')?'<p class="h2">'+p.slice(2)+'</p>':'<p>'+p.replace(/\n/g,' ')+'</p>').join('');
 }
@@ -1329,8 +1346,8 @@ async function renderTf(){
   if(v!==tfV||k!==tfK)return;
   const g=G.find(x=>x[0]<=a2&&a2<=x[1])||[a2,a2,''];
   const v0=VB[s2-1]+g[0]-1, v1=VB[s2-1]+g[1]-1;
-  let verses='';for(let i=v0;i<=v1;i++)verses+=esc(T.u[i])+` <span class="an">﴿${ar(i-VB[s2-1]+1)}﴾</span> `;
-  B.innerHTML=`<div class="av">${verses}</div><div class="rg">سورة ${esc(S[s2-1][0])} · ${g[0]===g[1]?'الآية '+ar(g[0]):'الآيات '+ar(g[0])+'–'+ar(g[1])}</div><div class="tx">${g[2]?fmtTf(g[2],k):'<p>'+(TFE[k]||'لا يوجد تفسير لهذه الآية في هذا الكتاب.</p>')}</div>`;
+  let verses='';for(let i=v0;i<=v1;i++)verses+=esc(T.u[i])+` <span class="an">﴿${arQ(i-VB[s2-1]+1)}﴾</span> `;
+  B.innerHTML=`<div class="av">${verses}</div><div class="rg">سورة ${esc(S[s2-1][0])} · ${g[0]===g[1]?'الآية '+arQ(g[0]):'الآيات '+arQ(g[0])+'–'+arQ(g[1])}</div><div class="tx">${g[2]?fmtTf(g[2],k):'<p>'+(TFE[k]||'لا يوجد تفسير لهذه الآية في هذا الكتاب.</p>')}</div>`;
   B.scrollTop=0;
   tfV=v; tfRange=[v0,v1];
   $('tfP').disabled=v0<=0; $('tfN').disabled=v1>=6235;
@@ -1364,7 +1381,7 @@ async function runSearch(){
   if(q.length<2){L.replaceChildren();C.hidden=true;L.innerHTML='<div class="empty">اكتب كلمة أو جزءًا من آية، وستظهر الآيات التي تحتويها.<br>لا يلزم كتابة التشكيل.</div>';return}
   const T=await loadText(); if(!NS)NS=T.s.map(norm);
   const hits=[];for(let i=0;i<NS.length;i++){const k=NS[i].indexOf(q);if(k>=0)hits.push([i,k])}
-  C.hidden=false;C.textContent=hits.length?`${ar(hits.length)} نتيجة${hits.length>150?' · تظهر أول ١٥٠':''}`:'لا توجد نتائج. جرّب كلمة أقصر أو بدون «ال».';
+  C.hidden=false;C.textContent=hits.length?`${ar(hits.length)} نتيجة${hits.length>150?' · تظهر أول 150':''}`:'لا توجد نتائج. جرّب كلمة أقصر أو بدون «ال».';
   L.replaceChildren();
   for(const [i,k] of hits.slice(0,150)){const t=T.s[i];const b=document.createElement('button');b.className='qr';
     const rf=document.createElement('span');rf.className='rf';rf.textContent=`سورة ${vRef(i).replace(/ (\S+)$/,'، آية $1')} · ص ${ar(QDATA.vp[i])}`;
@@ -1422,7 +1439,7 @@ function drawMarks(pe,pg){
   QDATA.q.forEach((v,i)=>{if(!i||QDATA.vp[v]!==pg)return;const sp=pe.querySelector(`span[data-v="${v}"]`);if(!sp)return;
     const h=(i>>2)+1,p=i&3,m=document.createElement('div');m.className='mk';
     m.style.cssText=`top:${rowY(sp)}px;right:${pad*.5}px;font-size:${pad*.4}px`;
-    m.innerHTML=`<b style="font-size:1.35em">${p?FR[p]:'۞'}</b><span>${ar(h)}</span>`;
+    m.innerHTML=`<b style="font-size:1.35em">${p?FR[p]:'۞'}</b><span>${arQ(h)}</span>`;
     m.title=(p?FR[p]+' ':'')+'الحزب '+ar(h);L.appendChild(m)});
   QDATA.sj.forEach(v=>{if(QDATA.vp[v]!==pg)return;const sps=pe.querySelectorAll(`span[data-v="${v}"]`);const sp=sps[sps.length-1];if(!sp)return;
     const m=document.createElement('div');m.className='mk';m.style.cssText=`top:${rowY(sp)}px;left:${pad*.5}px;right:auto;transform:translate(-50%,-50%);font-size:${pad*.34}px`;
@@ -1467,7 +1484,7 @@ document.addEventListener('visibilitychange',()=>{if(wake&&document.visibilitySt
 $('wakeT').onchange=e=>{wake=e.target.checked;store.set('mushaf-wake',wake?'1':'0');applyWake();toast(wake?'ستبقى الشاشة مضاءة':'تنطفئ الشاشة كالمعتاد')};
 
 // ---- audio recitation ----
-const RECITERS=[['Alafasy_128kbps','مشاري العفاسي ١'],['Alafasy_64kbps','مشاري العفاسي ٢'],['Abdul_Basit_Murattal_192kbps','عبد الباسط عبد الصمد ١'],['Abdul_Basit_Murattal_64kbps','عبد الباسط عبد الصمد ٢'],['Abdul_Basit_Mujawwad_128kbps','عبد الباسط عبد الصمد ٣'],['AbdulSamad_64kbps_QuranExplorer.Com','عبد الباسط عبد الصمد ٤'],['Husary_128kbps','محمود خليل الحصري ١'],['Husary_64kbps','محمود خليل الحصري ٢'],['Husary_Muallim_128kbps','الحصري (المصحف المعلّم)'],['Husary_128kbps_Mujawwad','محمود خليل الحصري ٤'],['Husary_Mujawwad_64kbps','محمود خليل الحصري ٥'],['Minshawy_Murattal_128kbps','محمد صديق المنشاوي ١'],['Minshawy_Mujawwad_192kbps','محمد صديق المنشاوي ٢'],['Minshawy_Mujawwad_64kbps','محمد صديق المنشاوي ٣'],['Menshawi_16kbps','محمد صديق المنشاوي ٤'],['Ghamadi_40kbps','سعد الغامدي'],['Abdurrahmaan_As-Sudais_192kbps','عبد الرحمن السديس ١'],['Abdurrahmaan_As-Sudais_64kbps','عبد الرحمن السديس ٢'],['MaherAlMuaiqly128kbps','ماهر المعيقلي ١'],['Maher_AlMuaiqly_64kbps','ماهر المعيقلي ٢'],['Saood_ash-Shuraym_128kbps','سعود الشريم ١'],['Saood_ash-Shuraym_64kbps','سعود الشريم ٢'],['Yasser_Ad-Dussary_128kbps','ياسر الدوسري'],['Abu_Bakr_Ash-Shaatree_128kbps','أبو بكر الشاطري ١'],['Abu_Bakr_Ash-Shaatree_64kbps','أبو بكر الشاطري ٢'],['Muhammad_Ayyoub_128kbps','محمد أيوب ١'],['Muhammad_Ayyoub_64kbps','محمد أيوب ٢'],['Muhammad_Ayyoub_32kbps','محمد أيوب ٣'],['Hudhaify_128kbps','علي الحذيفي ١'],['Hudhaify_64kbps','علي الحذيفي ٢'],['Hudhaify_32kbps','علي الحذيفي ٣'],['Ali_Jaber_64kbps','علي جابر'],['Nasser_Alqatami_128kbps','ناصر القطامي'],['Fares_Abbad_64kbps','فارس عباد'],['Abdullaah_3awwaad_Al-Juhaynee_128kbps','عبد الله عواد الجهني'],['Abdullah_Basfar_192kbps','عبد الله بصفر ١'],['Abdullah_Basfar_64kbps','عبد الله بصفر ٢'],['Abdullah_Basfar_32kbps','عبد الله بصفر ٣'],['Abdullah_Matroud_128kbps','عبد الله المطرود'],['ahmed_ibn_ali_al_ajamy_128kbps','أحمد بن علي العجمي ١'],['Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net','أحمد بن علي العجمي ٢'],['Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com','أحمد بن علي العجمي ٣'],['Ahmed_Neana_128kbps','أحمد نعينع'],['Akram_AlAlaqimy_128kbps','أكرم العلاقمي'],['Ali_Hajjaj_AlSuesy_128kbps','علي حجاج السويسي'],['Ayman_Sowaid_64kbps','أيمن سويد'],['aziz_alili_128kbps','عزيز عليلي'],['Hani_Rifai_192kbps','هاني الرفاعي ١'],['Hani_Rifai_64kbps','هاني الرفاعي ٢'],['Ibrahim_Akhdar_32kbps','إبراهيم الأخضر'],['Karim_Mansoori_40kbps','كريم منصوري'],['khalefa_al_tunaiji_64kbps','خليفة الطنيجي'],['Khaalid_Abdullaah_al-Qahtaanee_192kbps','خالد القحطاني'],['mahmoud_ali_al_banna_32kbps','محمود علي البنا'],['Mohammad_al_Tablaway_128kbps','محمد محمود الطبلاوي ١'],['Mohammad_al_Tablaway_64kbps','محمد محمود الطبلاوي ٢'],['Muhammad_AbdulKareem_128kbps','محمد عبد الكريم'],['Muhammad_Jibreel_128kbps','محمد جبريل ١'],['Muhammad_Jibreel_64kbps','محمد جبريل ٢'],['Muhsin_Al_Qasim_192kbps','محسن القاسم'],['Nabil_Rifa3i_48kbps','نبيل الرفاعي'],['Parhizgar_48kbps','شهريار برهيزكار'],['Sahl_Yassin_128kbps','سهل ياسين'],['Salaah_AbdulRahman_Bukhatir_128kbps','صلاح بو خاطر'],['Salah_Al_Budair_128kbps','صلاح البدير'],['Yaser_Salamah_128kbps','ياسر سلامة']];
+const RECITERS=[['Alafasy_128kbps','مشاري العفاسي 1'],['Alafasy_64kbps','مشاري العفاسي 2'],['Abdul_Basit_Murattal_192kbps','عبد الباسط عبد الصمد 1'],['Abdul_Basit_Murattal_64kbps','عبد الباسط عبد الصمد 2'],['Abdul_Basit_Mujawwad_128kbps','عبد الباسط عبد الصمد 3'],['AbdulSamad_64kbps_QuranExplorer.Com','عبد الباسط عبد الصمد 4'],['Husary_128kbps','محمود خليل الحصري 1'],['Husary_64kbps','محمود خليل الحصري 2'],['Husary_Muallim_128kbps','الحصري (المصحف المعلّم)'],['Husary_128kbps_Mujawwad','محمود خليل الحصري 4'],['Husary_Mujawwad_64kbps','محمود خليل الحصري 5'],['Minshawy_Murattal_128kbps','محمد صديق المنشاوي 1'],['Minshawy_Mujawwad_192kbps','محمد صديق المنشاوي 2'],['Minshawy_Mujawwad_64kbps','محمد صديق المنشاوي 3'],['Menshawi_16kbps','محمد صديق المنشاوي 4'],['Ghamadi_40kbps','سعد الغامدي'],['Abdurrahmaan_As-Sudais_192kbps','عبد الرحمن السديس 1'],['Abdurrahmaan_As-Sudais_64kbps','عبد الرحمن السديس 2'],['MaherAlMuaiqly128kbps','ماهر المعيقلي 1'],['Maher_AlMuaiqly_64kbps','ماهر المعيقلي 2'],['Saood_ash-Shuraym_128kbps','سعود الشريم 1'],['Saood_ash-Shuraym_64kbps','سعود الشريم 2'],['Yasser_Ad-Dussary_128kbps','ياسر الدوسري'],['Abu_Bakr_Ash-Shaatree_128kbps','أبو بكر الشاطري 1'],['Abu_Bakr_Ash-Shaatree_64kbps','أبو بكر الشاطري 2'],['Muhammad_Ayyoub_128kbps','محمد أيوب 1'],['Muhammad_Ayyoub_64kbps','محمد أيوب 2'],['Muhammad_Ayyoub_32kbps','محمد أيوب 3'],['Hudhaify_128kbps','علي الحذيفي 1'],['Hudhaify_64kbps','علي الحذيفي 2'],['Hudhaify_32kbps','علي الحذيفي 3'],['Ali_Jaber_64kbps','علي جابر'],['Nasser_Alqatami_128kbps','ناصر القطامي'],['Fares_Abbad_64kbps','فارس عباد'],['Abdullaah_3awwaad_Al-Juhaynee_128kbps','عبد الله عواد الجهني'],['Abdullah_Basfar_192kbps','عبد الله بصفر 1'],['Abdullah_Basfar_64kbps','عبد الله بصفر 2'],['Abdullah_Basfar_32kbps','عبد الله بصفر 3'],['Abdullah_Matroud_128kbps','عبد الله المطرود'],['ahmed_ibn_ali_al_ajamy_128kbps','أحمد بن علي العجمي 1'],['Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net','أحمد بن علي العجمي 2'],['Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com','أحمد بن علي العجمي 3'],['Ahmed_Neana_128kbps','أحمد نعينع'],['Akram_AlAlaqimy_128kbps','أكرم العلاقمي'],['Ali_Hajjaj_AlSuesy_128kbps','علي حجاج السويسي'],['Ayman_Sowaid_64kbps','أيمن سويد'],['aziz_alili_128kbps','عزيز عليلي'],['Hani_Rifai_192kbps','هاني الرفاعي 1'],['Hani_Rifai_64kbps','هاني الرفاعي 2'],['Ibrahim_Akhdar_32kbps','إبراهيم الأخضر'],['Karim_Mansoori_40kbps','كريم منصوري'],['khalefa_al_tunaiji_64kbps','خليفة الطنيجي'],['Khaalid_Abdullaah_al-Qahtaanee_192kbps','خالد القحطاني'],['mahmoud_ali_al_banna_32kbps','محمود علي البنا'],['Mohammad_al_Tablaway_128kbps','محمد محمود الطبلاوي 1'],['Mohammad_al_Tablaway_64kbps','محمد محمود الطبلاوي 2'],['Muhammad_AbdulKareem_128kbps','محمد عبد الكريم'],['Muhammad_Jibreel_128kbps','محمد جبريل 1'],['Muhammad_Jibreel_64kbps','محمد جبريل 2'],['Muhsin_Al_Qasim_192kbps','محسن القاسم'],['Nabil_Rifa3i_48kbps','نبيل الرفاعي'],['Parhizgar_48kbps','شهريار برهيزكار'],['Sahl_Yassin_128kbps','سهل ياسين'],['Salaah_AbdulRahman_Bukhatir_128kbps','صلاح بو خاطر'],['Salah_Al_Budair_128kbps','صلاح البدير'],['Yaser_Salamah_128kbps','ياسر سلامة']];
 const rcName=id=>(RECITERS.find(r=>r[0]===id)||RECITERS[0])[1];
 const au={on:false,paused:false,loading:false,err:false,v:-1,start:-1,end:-1,endSel:+(store.get('mushaf-aend')||-1),
   rc:RECITERS.some(r=>r[0]===store.get('mushaf-rc'))?store.get('mushaf-rc'):'Alafasy_128kbps',
@@ -1486,7 +1503,7 @@ async function webAudioSrc(url){try{return URL.createObjectURL(await (await audi
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 au.spd=+(store.get('mushaf-spd')||1)||1;
 const SPEEDS=[0.5,0.75,1,1.25,1.5,1.75,2];
-const spdTxt=n=>n===1?'عادية':'\u200F×\u200F'+String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.','٫');
+const spdTxt=n=>n===1?'عادية':'\u200F×\u200F'+String(n);
 function applySpd(){if(NA()&&AndroidBridge.audioSpeed)AndroidBridge.audioSpeed(String(au.spd));if(hAudio){hAudio.defaultPlaybackRate=au.spd;hAudio.playbackRate=au.spd}}
 function auPlayFile(f){const t=++au.tok;au.loading=true;au.err=false;syncAud();
   if(NA()){applySpd();AndroidBridge.audioPlay(aurl(au.rc,f),au.rc+'/'+f,t);return}
@@ -1565,7 +1582,7 @@ function rcBtn(id,nm){const b=document.createElement('button');b.textContent=(rc
   return b}
 function toggleRcFav(id,nm){
   if(rcFav.includes(id)){rcFav=rcFav.filter(x=>x!==id);toast('أُزيل من المفضّلين: '+nm)}
-  else if(rcFav.length>=4){toast('المفضّلون ٤ فقط · اضغط مطوّلًا على أحدهم لإزالته أولًا',3500);return}
+  else if(rcFav.length>=4){toast('المفضّلون 4 فقط · اضغط مطوّلًا على أحدهم لإزالته أولًا',3500);return}
   else{rcFav.push(id);toast('أُضيف إلى المفضّلين: '+nm)}
   saveRcFav();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}renderRc()}
 function renderRc(){const F=$('rcFav'),L=$('rcList');F.replaceChildren();L.replaceChildren();
@@ -1637,7 +1654,12 @@ function wirdToday(){wirdRoll();const el=Math.max(0,dayNum(today())-dayNum(wird.
   const carry=Math.max(0,ytgt-wird.dayPos),b=Math.max(tgt,wird.dayPos),a=Math.min(604,wird.dayPos+1);
   const total=Math.max(0,b-wird.dayPos),read=Math.max(0,Math.min(total,wird.pos-wird.dayPos));
   return {a,b,total,read,carry,own:Math.max(0,total-carry),ahead:tgt<=wird.dayPos,done:wird.pos>=b}}
-const rebase=()=>{wird.base=wird.dayPos;wird.sday=today()};
+const rebase=()=>{wird.base=wird.dayPos;wird.sday=today();wird.adjM=0;wird.adjP=0};
+const dayW=n=>n===1?'يومًا واحدًا':n===2?'يومين':n<=10?ar(n)+' أيام':ar(n)+' يومًا';
+function wirdShift(){const bal=wirdBal();if(bal===null)return;const d=Math.floor(Math.abs(bal)/wird.per);if(!d)return;
+  if(bal>0){wird.base+=d*wird.per;wird.adjM=(wird.adjM||0)+d;toast('نقصت الأيام الباقية '+dayW(d)+'، بارك الله فيك',4000)}
+  else{wird.base-=d*wird.per;wird.adjP=(wird.adjP||0)+d;toast('زادت الأيام الباقية '+dayW(d)+'، وسقط من المتأخر '+ar(d*wird.per)+' صفحة',4500)}
+  saveWird();try{syncBal()}catch(e){}pushWidget();renderWird()}
 let wt={pg:0,t:0,tm:0};
 function wirdTrack(pg){if(!wird)return;wirdRoll();const now=Date.now();
   if(wt.pg&&pg>wt.pg&&wt.pg===wird.pos+1&&now-wt.t>=8000)wirdAdvance(wt.pg);
@@ -1696,7 +1718,7 @@ function renderWird(){
       <div class="seg"><button data-by="p" aria-pressed="${wf.by==='p'}"><b>عدد الصفحات يوميًا</b></button><button data-by="d" aria-pressed="${wf.by==='d'}"><b>مدة الختمة بالأيام</b></button></div>
       <div class="wf"><input type="number" id="wfV" inputmode="numeric" min="1" max="604" value="${wf.val}" aria-label="${wf.by==='p'?'عدد الصفحات يوميًا':'عدد الأيام'}"></div></div>
       <div class="og"><div class="ol">ابدأ من</div>
-      <div class="seg">${wird&&wf.edit?kb('keep','كما هي','تكمل من صفحة '+ar(Math.min(604,wird.pos+1))):''}${kb('first','أول المصحف','صفحة ١')}${kb('cur','الصفحة الحالية','صفحة '+ar(cur))}${kb('pick','صفحة أختارها','ختمة تبدأ منها')}${kb('cont','إكمال ختمة','قرأت جزءًا منها سابقًا')}</div>
+      <div class="seg">${wird&&wf.edit?kb('keep','كما هي','تكمل من صفحة '+ar(Math.min(604,wird.pos+1))):''}${kb('first','أول المصحف','صفحة 1')}${kb('cur','الصفحة الحالية','صفحة '+ar(cur))}${kb('pick','صفحة أختارها','ختمة تبدأ منها')}${kb('cont','إكمال ختمة','قرأت جزءًا منها سابقًا')}</div>
       ${showPick?`<div class="wf">
         <label for="wfP">${wf.kind==='cont'?'الصفحة التي ستكمل منها':'رقم صفحة البداية'}</label>
         <input type="number" id="wfP" inputmode="numeric" min="1" max="604" value="${wf.from}">
@@ -1705,7 +1727,7 @@ function renderWird(){
       </div>`:''}
       <div class="wsum">
         <div>تبدأ من <b>صفحة ${ar(wf.from)}</b> · سورة ${S[surahAt(wf.from)-1][0]}</div>
-        ${wf.kind==='cont'||(wf.kind==='keep'&&wird&&wird.startPage===1)?`<div>المقروء من الختمة: <b>${ar(wf.from-1)} صفحة</b> (${ar(Math.round(100*(wf.from-1)/604))}٪) · المتبقي ${ar(left)} صفحة</div>`:`<div>عدد الصفحات: <b>${ar(left)} صفحة</b> حتى آخر المصحف</div>`}
+        ${wf.kind==='cont'||(wf.kind==='keep'&&wird&&wird.startPage===1)?`<div>المقروء من الختمة: <b>${ar(wf.from-1)} صفحة</b> (${ar(Math.round(100*(wf.from-1)/604))}%) · المتبقي ${ar(left)} صفحة</div>`:`<div>عدد الصفحات: <b>${ar(left)} صفحة</b> حتى آخر المصحف</div>`}
         <div><b>${ar(per)} صفحة يوميًا</b> · تختم في <b>${ar(days)} يومًا</b></div>
       </div></div>
       <div class="og"><div class="ol">التذكير اليومي</div>
@@ -1742,11 +1764,17 @@ function renderWird(){
     <div class="dlp"><div class="bar2"><i style="width:${W.total?Math.min(100,100*readToday/W.total):100}%"></i></div><span>${ar(readToday)} / ${ar(W.total)}</span></div>
     ${dayDone?'<div class="done-msg">أتممت ورد اليوم، بارك الله فيك</div>':''}`}
   </div></div>
-  <div class="og"><div class="wst"><div><b>${ar(Math.max(0,Math.min(100,pct)))}٪</b><span>من الختمة</span></div><div><b>${ar(streak())}</b><span>أيام متتالية</span></div><div><b>${ar(done?0:left)}</b><span>يومًا متبقيًا</span></div></div></div>
+  <div class="og"><div class="wst"><div><b>${ar(Math.max(0,Math.min(100,pct)))}%</b><span>من الختمة</span></div><div><b>${ar(streak())}</b><span>أيام متتالية</span></div><div><b>${ar(done?0:left)}</b><span>يومًا متبقيًا</span></div></div></div>
+  ${(()=>{if(done)return '';const bal=wirdBal()||0,d=Math.floor(Math.abs(bal)/wird.per),adj=[wird.adjM?'نقصت الأيام '+dayW(wird.adjM):'',wird.adjP?'زادت الأيام '+dayW(wird.adjP):''].filter(Boolean).join(' · ');
+    if(!d&&!adj)return '';
+    return `<div class="og">${d?`<button class="wide alt" id="wShift">${bal>0?'اجعل الزيادة أيامًا: تنقص الأيام الباقية '+dayW(d):'وزّع التأخير على الأيام: تزيد الأيام الباقية '+dayW(d)}</button>
+      <small class="hint">${bal>0?'قرأت '+ar(bal)+' صفحة زيادة على وردك، أي ورد '+dayW(d)+'؛ فتقرب الختمة ويبقى وردك اليومي '+ar(wird.per)+' صفحة.':'عليك '+ar(-bal)+' صفحة متأخرة، أي ورد '+dayW(d)+'؛ فتُضاف أيامًا إلى الختمة ويسقط المتأخر، ويبقى وردك اليومي '+ar(wird.per)+' صفحة.'}</small>`:''}
+      ${adj?`<small class="hint">تعديلات الأيام في هذه الخطة: ${adj}.</small>`:''}</div>`})()}
   <div class="og">${done?'<button class="wide" id="wNew">ابدأ ختمة جديدة</button>':`<button class="wide" id="wGo">${dayDone?'تابع القراءة':'اذهب إلى وردي'} · صفحة ${ar(Math.min(604,wird.pos+1))}</button>${dayDone?'':'<button class="wide alt" id="wMark">أتممت ورد اليوم</button>'}`}
     <small class="hint">تُحسب الصفحة مقروءة عندما تنتقل منها إلى التالية بعد قراءتها، أو تبقى عليها دقيقة تقريبًا. والصفحة التي عليها علامة وقف الورد تبقى غير مقروءة حتى تنتقل منها إلى التالية.${wird.rem?' التذكير اليومي: '+ar(wird.rem):''}</small></div>
   <div class="og"><div class="wrow"><button class="wide alt" id="wEdit">تعديل الخطة</button><button class="wide alt" id="wEnd">إنهاء الخطة</button></div><small class="hint">إنهاء الخطة يزيل معها علامة وقف الورد.</small></div>`;
   if($('wGo'))$('wGo').onclick=()=>{$('wird').hidden=true;wirdNextGo()};
+  if($('wShift'))$('wShift').onclick=wirdShift;
   if($('wMark'))$('wMark').onclick=()=>{const n=b-wird.pos;if(n>0){wird.log[wird.day]=(wird.log[wird.day]||0)+n;wird.pos=b;saveWird();remText()}renderWird();toast('أتممت ورد اليوم، بارك الله فيك')};
   if($('wNew'))$('wNew').onclick=()=>{wird.pos=0;wird.startPage=1;wird.dayPos=0;wird.start=today();rebase();saveWird();renderWird()};
   $('wEdit').onclick=()=>{wf={by:'p',val:wird.per,from:Math.min(604,wird.pos+1),kind:'keep',rem:wird.rem||'',edit:true};renderWird()};
@@ -1813,9 +1841,11 @@ asSync();
 
 // ---- full-screen reading: tap the page to hide or show the bars ----
 let imm=false;
-function toggleImm(on){imm=on===undefined?!imm:on;document.body.classList.toggle('imm',imm);
-  try{if(window.AndroidBridge&&AndroidBridge.immersive)AndroidBridge.immersive(imm&&barsM==='full')}catch(e){}
-  if(imm&&!store.get('mushaf-immtip')){store.set('mushaf-immtip','1');toast('المس الصفحة مرة أخرى لإظهار الأزرار')}}
+let immRf=0;
+function toggleImm(on){const was=imm;imm=on===undefined?!imm:on;document.body.classList.toggle('imm',imm);
+  if(was!==imm&&mode!=='v'){clearTimeout(immRf);immRf=setTimeout(()=>{if(!F.wrap&&!F.tm&&cur)show(cur,true)},60)}
+  try{if(window.AndroidBridge&&AndroidBridge.immersive)AndroidBridge.immersive(imm&&(barsM==='full'||barsM==='tap'))}catch(e){}
+  if(imm&&!store.get('mushaf-immtip')){store.set('mushaf-immtip','1');toast('المس الصفحة مرة أخرى لإظهار المفاتيح')}}
 
 // ---- personal notes ----
 let notes={};try{notes=JSON.parse(store.get('mushaf-notes')||'{}')||{}}catch(e){}
@@ -1825,7 +1855,7 @@ async function openNote(v){noteV=v;const T=await loadText();const[s2,a2]=vKey(v)
   $('noteT').textContent='ملاحظة · سورة '+S[s2-1][0]+'، آية '+ar(a2);
   $('noteV').textContent='﴿'+T.u[v]+'﴾';
   const n=notes[v];$('noteI').value=n?n.t:'';$('noteDel').hidden=!n;
-  $('noteD').textContent=n?'آخر تعديل: '+new Date(n.d).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'}):'';
+  $('noteD').textContent=n?'آخر تعديل: '+new Date(n.d).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'';
   $('note').hidden=false;setTimeout(()=>$('noteI').focus(),60)}
 function redrawMarks(v){const pg=QDATA.vp[v];stage.querySelectorAll('.page').forEach(pe=>{if(+pe.dataset.pg===pg)drawMarks(pe,pg)})}
 $('noteS').onclick=()=>{const t=$('noteI').value.trim();if(!t){if(notes[noteV]){delete notes[noteV];saveNotes();redrawMarks(noteV)}$('note').hidden=true;return}
@@ -1937,7 +1967,7 @@ const _renderWird=renderWird;renderWird=function(){_renderWird();$('wirdB2').app
 let uiz=+(store.get('mushaf-uiz')||1.1);
 // the whole interface is scaled; the mushaf page is re-laid out to the same physical size
 function applyUiz(){document.documentElement.style.setProperty('--uiz',uiz);document.body.classList.toggle('ui-l',uiz!==1);
-  if($('uzV'))$('uzV').textContent=ar(Math.round(uiz*100))+'٪';if(typeof cur!=='undefined'&&cur)fitMeta()}
+  if($('uzV'))$('uzV').textContent=ar(Math.round(uiz*100))+'%';if(typeof cur!=='undefined'&&cur)fitMeta()}
 const setUiz=d=>{uiz=Math.round(Math.max(.9,Math.min(1.5,uiz+d))*100)/100;store.set('mushaf-uiz',uiz);applyUiz()};
 $('uzM').onclick=()=>setUiz(-.05);$('uzP').onclick=()=>setUiz(.05);
 
@@ -1992,11 +2022,11 @@ function applyUfont(){if(ufont==='system'){document.documentElement.style.setPro
   loadFx(ufont).then(()=>document.documentElement.style.setProperty('--f-ui',`FX_${ufont},system-ui,sans-serif`)).catch(()=>{})}
 function renderFonts(){$('ufList').classList.add('g2');
   fontList($('ufList'),UFONTS.map(([k,n])=>[k==='system'?'sysfont':k,n]),ufont==='system'?'sysfont':ufont,'أكمل وردك اليوم',k=>{ufont=k==='sysfont'?'system':k;store.set('mushaf-uf',ufont);applyUfont();renderFonts()});
-  $('uzV').textContent=ar(Math.round(uiz*100))+'٪';
+  $('uzV').textContent=ar(Math.round(uiz*100))+'%';
   fontList($('qfList'),QFONTS,qfont,'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ',k=>{qfont=k;store.set('mushaf-qf',k);applyQfontBox();renderFonts();
     if(k!=='mushaf'&&zoom===1){setZoom(1.5);toast('كبّرت الصفحة ليظهر الخط الجديد')}else show(cur,true)});
   fontList($('tfList'),TFONTS,tfont,'تفسير الآية بخط واضح مريح للقراءة',k=>{tfont=k;store.set('mushaf-tfn',k);applyTfont();renderFonts()});
-  $('fzV').textContent=ar(Math.round(zoom*100))+'٪';$('tzV').textContent=ar(tfFs);
+  $('fzV').textContent=ar(Math.round(zoom*100))+'%';$('tzV').textContent=ar(tfFs);
 }
 $('fzM').onclick=()=>{setZoom(zoom-.25);setTimeout(renderFonts,50)};
 $('fzP').onclick=()=>{setZoom(zoom+.25);setTimeout(renderFonts,50)};
@@ -2027,8 +2057,8 @@ function ayahOfDay(T){const d=new Date(),n=Math.floor(new Date(d.getFullYear(),d
 async function renderHome(){
   const H=$('hCards');H.replaceChildren();const now=new Date(),hr=now.getHours();
   
-  let hij='';try{hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
-  let gre='';try{gre=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
+  let hij='';try{hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
+  let gre='';try{gre=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
   $('hHij').textContent=hij||gre;$('hDate').textContent=hij?gre:'';
   const card=(cls,icon,title,body)=>{const c=document.createElement('div');c.className='hcard'+(cls?' '+cls:'');c.innerHTML=`<div class="ht">${ic(icon)}<span>${title}</span></div>`+body;H.appendChild(c);return c};
   if(homeCards.quick){
@@ -2041,7 +2071,7 @@ async function renderHome(){
   if(homeCards.cont){
     if(wird)syncWirdLr();
     const cp=contPoint();
-    const c=card('prim','book','أكمل وردك',`<div class="hq lrq">…</div><div class="hb" style="font-size:17px">${cp.marker?'توقفت عند':'تبدأ من'} سورة ${vRef(cp.v).replace(/ (\S+)$/,'، آية $1')}</div><div class="hs">صفحة ${ar(cp.pg)} · الجزء ${ar(juzAt(cp.pg))}${cp.marker?'':' · بعد آخر ما قرأته في وردك'}</div><div class="hpg"><div><i style="width:${(100*cp.pg/604).toFixed(1)}%"></i></div><span>${ar(Math.round(100*cp.pg/604))}٪ من المصحف</span></div><button class="hbtn">أكمل وردك</button>`);
+    const c=card('prim','book','أكمل وردك',`<div class="hq lrq">…</div><div class="hb" style="font-size:17px">${cp.marker?'توقفت عند':'تبدأ من'} سورة ${vRef(cp.v).replace(/ (\S+)$/,'، آية $1')}</div><div class="hs">صفحة ${ar(cp.pg)} · الجزء ${ar(juzAt(cp.pg))}${cp.marker?'':' · بعد آخر ما قرأته في وردك'}</div><div class="hpg"><div><i style="width:${(100*cp.pg/604).toFixed(1)}%"></i></div><span>${ar(Math.round(100*cp.pg/604))}% من المصحف</span></div><button class="hbtn">أكمل وردك</button>`);
     c.querySelector('button').onclick=()=>{closeHome();goCont()};
     const lv=+(store.get('mushaf-lastv')??-1);
     if(cp.marker&&lv>lastRead&&lv<6236&&QDATA.vp[lv]>QDATA.vp[lastRead]){
@@ -2073,14 +2103,14 @@ async function renderHome(){
   if(homeCards.lk&&window.lkReady){
     const n=lkToday(),pc=lkPct();
     const c=card('','head','ختمة الاستماع',lk.pos>0||lk.k?`<div class="hb">${lk.pos>0?'وصلت إلى سورة '+vRef(lk.pos).replace(/ (\S+)$/,'، آية $1'):'تبدأ من سورة الفاتحة'}</div>
-      <div class="dlp"><div class="bar2"><i style="width:${pc}%"></i></div><span>${ar(Math.floor(pc))}٪</span></div>
+      <div class="dlp"><div class="bar2"><i style="width:${pc}%"></i></div><span>${ar(Math.floor(pc))}%</span></div>
       <div class="hs">${n?'استمعت اليوم إلى '+ar(n)+' آية':'لم تستمع اليوم بعد'}${lk.k?' · الختمات المكتملة '+ar(lk.k):''}</div><button class="hbtn alt">تابع ختمة الاستماع</button>`:
       `<div class="hs">استمع إلى القرآن كاملًا من الفاتحة إلى الناس، ويحفظ البرنامج موضعك في هذه الختمة وحدها دون أن يتأثر بأي استماع آخر.</div><button class="hbtn alt">ابدأ ختمة الاستماع</button>`);
     c.querySelector('button').onclick=()=>{closeHome();lkStart()}}
   if(homeCards.td&&window.tdReady){
     if(td){const T=tdToday(),fin=td.pos>=604,pct=Math.max(0,Math.round(100*(td.pos-td.from+1)/(605-td.from)));
       const c=card('','bulb','ختمة التدبّر',`<div class="hb">${fin?'أتممت ختمة التدبّر، تقبّل الله منك':T.done?'أتممت تدبّر اليوم':'تدبّر اليوم: من صفحة '+ar(T.a)+' إلى '+ar(T.tgt)}</div>
-        <div class="dlp"><div class="bar2"><i style="width:${pct}%"></i></div><span>${ar(pct)}٪</span></div>
+        <div class="dlp"><div class="bar2"><i style="width:${pct}%"></i></div><span>${ar(pct)}%</span></div>
         <div class="hs">${monthsTxt(td.m)} · ${ar(tdRoundNotes(td.round).length)} ملاحظة تدبّر${td.k?' · الختمات المكتملة '+ar(td.k):''}</div><button class="hbtn alt">${fin?'ابدأ ختمة تدبّر جديدة':'افتح ختمة التدبّر'}</button>`);
       c.querySelector('button').onclick=()=>{closeHome();openTd()}}
     else{const c=card('','bulb','ختمة التدبّر','<div class="hs">ختمة هادئة على شهر أو شهرين أو أكثر أو سنة، تقف فيها عند الآيات وتدوّن ما يستوقفك، مستقلة عن ختمة التلاوة.'+(tdNotes.length?' لديك '+ar(tdNotes.length)+' ملاحظة تدبّر محفوظة.':'')+'</div><button class="hbtn alt">ابدأ ختمة التدبّر</button>');
@@ -2091,7 +2121,7 @@ async function renderHome(){
     for(let i=0;i<7;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=dkey(d),fut=k>today(),n=fut?0:(rlog[k]||[]).length;tot+=n;
       cells+=`<div class="${k===today()?'td':''}${fut?' fut':''}"><i class="${n?'on':''}">${n?ar(n):''}</i>${D[d.getDay()]}</div>`}
     card('','chart','قراءتك هذا الأسبوع',`<div class="hwk">${cells}</div><div class="hs">${tot?'قرأت '+ar(tot)+' صفحة هذا الأسبوع':'لم تُسجَّل قراءة هذا الأسبوع بعد. ابدأ بصفحة واحدة.'}</div>`)}
-  if(!H.children.length){const e=document.createElement('div');e.className='hcard';e.innerHTML='<div class="hs">لم تختر أي عنصر لشاشة البداية. اضغط زر التخصيص في الأعلى لاختيار ما يظهر هنا.</div>';H.appendChild(e)}
+  if(!H.children.length){const e=document.createElement('div');e.className='hcard';e.innerHTML='<div class="hs">لم تختر أي عنصر لشاشة البداية. اضغط مفتاح التخصيص في الأعلى لاختيار ما يظهر هنا.</div>';H.appendChild(e)}
 }
 function openHome(){$('home').hidden=false;$('home').scrollTop=0;renderHome()}
 function closeHome(){$('home').hidden=true}
@@ -2105,7 +2135,7 @@ $('boldT').checked=boldPg;$('boldT').onchange=e=>{boldPg=e.target.checked;store.
 $('fillT').checked=fillPg;$('fillT').onchange=e=>{fillPg=e.target.checked;store.set('mushaf-fill',fillPg?'1':'0');show(cur,true)};
 $('zlT').checked=zLock;$('zlT').onchange=e=>setZLock(e.target.checked);
 {let nl=store.get('mushaf-nlbl')!=='0';const ap=()=>{document.documentElement.classList.toggle('nolbl',!nl)};ap();
-  $('nlT').checked=nl;$('nlT').onchange=e=>{nl=e.target.checked;store.set('mushaf-nlbl',nl?'1':'0');ap();dispatchEvent(new Event('resize'));toast(nl?'ستظهر أسماء الأزرار السفلية':'أُخفيت أسماء الأزرار السفلية')}}
+  $('nlT').checked=nl;$('nlT').onchange=e=>{nl=e.target.checked;store.set('mushaf-nlbl',nl?'1':'0');ap();dispatchEvent(new Event('resize'));toast(nl?'ستظهر أسماء المفاتيح السفلية':'أُخفيت أسماء المفاتيح السفلية')}}
 $('zmT').checked=zMsgOn;$('zmT').onchange=e=>{zMsgOn=e.target.checked;store.set('mushaf-zmsg',zMsgOn?'1':'0');toast(zMsgOn?'ستظهر رسالة التنبيه عند القفل':'لن تظهر رسالة التنبيه عند القفل')};
 $('homeT').onchange=e=>{homeOn=e.target.checked;store.set('mushaf-home',homeOn?'1':'0');toast(homeOn?'ستظهر شاشة البداية عند فتح التطبيق':'لن تظهر شاشة البداية عند فتح التطبيق')};
 document.querySelectorAll('#wsCh button').forEach(b=>b.onclick=()=>{weekStart=+b.dataset.ws;store.set('mushaf-ws',weekStart);syncHomeOpts();toast('يبدأ الأسبوع يوم '+b.textContent)});
@@ -2156,7 +2186,7 @@ function renderUse(){
   const DN=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   Object.keys(groups).slice(0,120).forEach(k=>{const g=groups[k],d=new Date(k+'T12:00:00');
     const box=document.createElement('div');box.className='ud';
-    let dateTxt='';try{dateTxt=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){dateTxt=k}
+    let dateTxt='';try{dateTxt=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){dateTxt=k}
     box.innerHTML=`<div class="udh"><span>${k===today()?'اليوم':DN[d.getDay()]} · ${dateTxt}</span><small>${dur(g.reduce((a,x)=>a+x.read,0))} قراءة · ${ar(g.reduce((a,x)=>a+x.p.length,0))} صفحة</small></div>`+
       g.map(x=>`<div class="us${x===curS?' live':''}"><span class="tm">${hm(x.s)}</span><span>${x===curS?'الجلسة الحالية':'حتى '+hm(x.e)}</span>
         <span class="mt"><span>البقاء <b>${dur(x.stay)}</b></span><span>القراءة <b>${dur(x.read)}</b></span><span>الصفحات <b>${ar(x.p.length)}</b>${x.p.length?' ('+(x.p.length>4?ar(Math.min(...x.p))+'–'+ar(Math.max(...x.p)):x.p.slice().sort((a,b)=>a-b).map(ar).join('، '))+')':''}</span></span></div>`).join('');
@@ -2193,11 +2223,11 @@ function lkStart(v){if(typeof v==='number'){lk.pos=v;saveLk()}
   o()}}
 {const o=setEnd;setEnd=function(){o();if(au.kh)au.end=6235}}
 {const o=syncAud;syncAud=function(){o();if(!au.on||!au.kh)return;
-  const bits=['ختمة الاستماع',rcName(au.rc),ar(Math.floor(lkPct()))+'٪'];if(au.spd!==1)bits.push('السرعة '+spdTxt(au.spd));if(au.loading&&!au.paused)bits.push('جارٍ التحميل…');$('audR').textContent=bits.join(' · ')}}
+  const bits=['ختمة الاستماع',rcName(au.rc),ar(Math.floor(lkPct()))+'%'];if(au.spd!==1)bits.push('السرعة '+spdTxt(au.spd));if(au.loading&&!au.paused)bits.push('جارٍ التحميل…');$('audR').textContent=bits.join(' · ')}}
 function syncLk(){
   const playing=au.on&&au.kh;
   $('lkT').textContent=lk.pos>0?'وصلت إلى سورة '+vRef(lk.pos).replace(/ (\S+)$/,'، آية $1'):'تبدأ من سورة الفاتحة';
-  $('lkBar').style.width=lkPct()+'%';$('lkPc').textContent=ar(Math.floor(lkPct()))+'٪';
+  $('lkBar').style.width=lkPct()+'%';$('lkPc').textContent=ar(Math.floor(lkPct()))+'%';
   const n=lkToday();$('lkS').textContent=[`صفحة ${ar(QDATA.vp[lk.pos])} · الجزء ${ar(juzAt(QDATA.vp[lk.pos]))}`,n?'استمعت اليوم إلى '+ar(n)+' آية':'',lk.k?'الختمات المكتملة: '+ar(lk.k):''].filter(Boolean).join(' · ');
   $('lkGo').textContent=playing?'إيقاف ختمة الاستماع':lk.pos>0?'تابع ختمة الاستماع':'ابدأ ختمة الاستماع';$('lkGo').classList.toggle('alt',playing);
   $('auHereBox').hidden=au.on;
@@ -2217,7 +2247,7 @@ window.lkReady=1;
 let td=null;try{td=JSON.parse(store.get('mushaf-td')||'null')}catch(e){}
 let tdNotes=[];try{tdNotes=JSON.parse(store.get('mushaf-tdn')||'[]')||[]}catch(e){}
 const saveTd=()=>store.set('mushaf-td',JSON.stringify(td)), saveTdN=()=>store.set('mushaf-tdn',JSON.stringify(tdNotes));
-const TD_MONTHS=[[1,'شهر'],[2,'شهران'],[3,'٣ أشهر'],[6,'٦ أشهر'],[12,'سنة']];
+const TD_MONTHS=[[1,'شهر'],[2,'شهران'],[3,'3 أشهر'],[6,'6 أشهر'],[12,'سنة']];
 const monthsTxt=m=>{const f=TD_MONTHS.find(x=>x[0]===m);return f?f[1]:ar(m)+' أشهر'};
 function addMonths(k,m){const d=new Date(k+'T12:00:00');const day=d.getDate();d.setMonth(d.getMonth()+m);if(d.getDate()<day)d.setDate(0);
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -2244,7 +2274,7 @@ function renderTd(){const B=$('tdB');
       <div class="og"><div class="ol">مدة الختمة</div><div class="chips" id="tdM">${TD_MONTHS.map(([m,t])=>`<button data-m="${m}" aria-pressed="${tdf.m===m}">${t}</button>`).join('')}</div>
         <select id="tdMc" aria-label="مدة أخرى"><option value="">مدة أخرى…</option>${[4,5,8,9,18,24].map(m=>`<option value="${m}"${tdf.m===m?' selected':''}>${ar(m)} أشهر</option>`).join('')}</select></div>
       <div class="og"><div class="ol">البداية</div><select id="tdFrom">${fromOpts}</select>
-        <small class="hint">نحو ${ar(Math.ceil(pages/days*10)/10).replace('.','٫')} صفحة يوميًا لمدة ${ar(days)} يومًا.</small></div>
+        <small class="hint">نحو ${ar(Math.ceil(pages/days*10)/10)} صفحة يوميًا لمدة ${ar(days)} يومًا.</small></div>
       <div class="og"><button class="wide" id="tdGo">${td?'ابدأ ختمة التدبّر الجديدة':'ابدأ ختمة التدبّر'}</button>${td?'<button class="wide alt" id="tdCancel">إلغاء</button>':''}</div>
       <div class="og" id="tdNB"></div>`;
     renderTdNotes();
@@ -2263,13 +2293,13 @@ function renderTd(){const B=$('tdB');
     T.done?`<div class="sub">تدبّر اليوم</div><div class="big">أتممت تدبّر اليوم، بارك الله فيك</div><div class="sub">يمكنك المتابعة من صفحة ${ar(T.a)} إن شئت.</div>`:
     `<div class="sub">تدبّر اليوم</div><div class="big">من صفحة ${ar(T.a)} إلى صفحة ${ar(T.tgt)}</div>
      <div class="sub">سورة ${S[surahAt(T.a)-1][0]}${surahAt(T.a)!==surahAt(T.tgt)?' ← سورة '+S[surahAt(T.tgt)-1][0]:''} · ${ar(T.tgt-T.a+1)} صفحة</div>`}
-    <div class="dlp"><div class="bar2"><i style="width:${Math.max(0,pct)}%"></i></div><span>${ar(Math.max(0,pct))}٪</span></div></div></div>
+    <div class="dlp"><div class="bar2"><i style="width:${Math.max(0,pct)}%"></i></div><span>${ar(Math.max(0,pct))}%</span></div></div></div>
     <div class="og"><div class="wst"><div><b>${monthsTxt(td.m)}</b><span>مدة الختمة</span></div><div><b>${ar(T.daysLeft)}</b><span>يومًا متبقيًا</span></div><div><b>${ar(tdRoundNotes(td.round).length)}</b><span>ملاحظة تدبّر</span></div></div></div>
     <div class="og">${fin?'<button class="wide" id="tdAgain">ابدأ ختمة تدبّر جديدة</button>':
       `<button class="wide" id="tdOpen">اذهب إلى موضع التدبّر · صفحة ${ar(T.a)}</button>
        ${T.done?'':'<button class="wide alt" id="tdDone">أتممت تدبّر اليوم</button>'}
        <button class="wide alt" id="tdHere">تدبّرت حتى الصفحة الحالية · ص ${ar(cur)}</button>`}
-      <small class="hint">ختمة التدبّر لا تتقدّم بالقراءة العادية ولا تؤثر في ختمة التلاوة؛ تتقدّم فقط بهذه الأزرار. لكتابة ملاحظة: اضغط مطوّلًا على أي آية واختر «تدبّر».</small></div>
+      <small class="hint">ختمة التدبّر لا تتقدّم بالقراءة العادية ولا تؤثر في ختمة التلاوة؛ تتقدّم فقط بهذه المفاتيح. لكتابة ملاحظة: اضغط مطوّلًا على أي آية واختر «تدبّر».</small></div>
     <div class="og" id="tdNB"></div>
     <div class="og"><div class="wrow"><button class="wide alt" id="tdEdit">تغيير المدة</button><button class="wide alt" id="tdEnd">حذف الخطة</button></div>
       <small class="hint">حذف الخطة يحذف المدة والموضع فقط، وتبقى ملاحظات التدبّر كلها محفوظة.</small></div>`;
@@ -2291,7 +2321,7 @@ function renderTdNotes(){const box=$('tdNB');if(!box)return;
   const L=$('tdL');
   if(!list.length){const e=document.createElement('div');e.className='empty';e.style.padding='14px 8px';e.textContent=td?'لا توجد ملاحظات تدبّر في هذه الختمة بعد.':'لا توجد ملاحظات تدبّر بعد.';L.appendChild(e)}
   else list.forEach(n=>{const b=document.createElement('button');b.className='nr';
-    const rf=document.createElement('span');rf.className='rf';rf.textContent=tdRef(n.v)+' · '+new Date(n.d).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'short'});
+    const rf=document.createElement('span');rf.className='rf';rf.textContent=tdRef(n.v)+' · '+new Date(n.d).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'});
     const tx=document.createElement('span');tx.className='tx';tx.textContent=n.t;b.append(rf,tx);b.onclick=()=>openTdNote(n.v,n.id);L.appendChild(b)});
   if($('tdR'))$('tdR').onchange=e=>{tdView=+e.target.value;renderTdNotes()};
   if($('tdShare'))$('tdShare').onclick=()=>tdShareNotes(tdView);
@@ -2315,7 +2345,7 @@ async function openTdNote(v,id){const T=await loadText();const[s2,a2]=vKey(v);
   const n=id?tdNotes.find(x=>x.id===id):null;tdnCur={v,id:n?n.id:0,r:n?n.r:(td?td.round:1)};
   $('tdnT').textContent='تدبّر · سورة '+S[s2-1][0]+'، آية '+ar(a2);$('tdnV').textContent='﴿'+T.u[v]+'﴾';
   $('tdnI').value=n?n.t:'';$('tdnDel').hidden=!n;
-  $('tdnD').textContent=(n?'كُتبت في '+new Date(n.d).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'})+' · ':'')+'ختمة التدبّر '+ar(tdnCur.r);
+  $('tdnD').textContent=(n?'كُتبت في '+new Date(n.d).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'})+' · ':'')+'ختمة التدبّر '+ar(tdnCur.r);
   $('tdn').hidden=false;setTimeout(()=>$('tdnI').focus(),60)}
 $('tdnS').onclick=()=>{const t=$('tdnI').value.trim(),c=tdnCur;if(!c)return;
   if(c.id){const n=tdNotes.find(x=>x.id===c.id);if(n){if(t){n.t=t;n.e=Date.now()}else tdNotes=tdNotes.filter(x=>x.id!==c.id)}}
@@ -2328,11 +2358,11 @@ $('tdn').onclick=e=>{if(e.target.id==='tdn')$('tdn').hidden=true};
 const syncTdBtn=()=>{$('aTd').hidden=!td};syncTdBtn();
 $('aTd').onclick=()=>{const v=selV;if(v<0)return;clearSel();openTdNote(v)};
 // tabs inside the wird window
-let wTab=['r','l','t'].includes(store.get('mushaf-wtab'))?store.get('mushaf-wtab'):'r';
+let wTab=['r','l','t','s'].includes(store.get('mushaf-wtab'))?store.get('mushaf-wtab'):'r';
 // listening khatma tab: a summary of the same khatma that lives in the audio sheet
 function renderLkTab(){const B=$('lkB3'),playing=au.on&&au.kh,n=lkToday(),pc=lkPct(),pg=QDATA.vp[lk.pos];
   B.innerHTML=`<div class="og"><div class="lkp"><div class="lb">${lk.pos>0?'وصلت إلى سورة '+vRef(lk.pos).replace(/ (\S+)$/,'، آية $1'):'تبدأ من سورة الفاتحة'}</div>
-    <div class="dlp"><div class="bar2"><i style="width:${pc}%"></i></div><span>${ar(Math.floor(pc))}٪</span></div>
+    <div class="dlp"><div class="bar2"><i style="width:${pc}%"></i></div><span>${ar(Math.floor(pc))}%</span></div>
     <div class="ls">${[`صفحة ${ar(pg)} · الجزء ${ar(juzAt(pg))}`,n?'استمعت اليوم إلى '+ar(n)+' آية':'لم تستمع اليوم بعد',lk.k?'الختمات المكتملة: '+ar(lk.k):''].filter(Boolean).join(' · ')}</div></div>
     <button class="wide${playing?' alt':''}" data-l="go">${playing?'إيقاف ختمة الاستماع':lk.pos>0?'تابع ختمة الاستماع':'ابدأ ختمة الاستماع'}</button>
     <button class="wide alt" data-l="set">القارئ وخيارات الاستماع</button>
@@ -2340,7 +2370,7 @@ function renderLkTab(){const B=$('lkB3'),playing=au.on&&au.kh,n=lkToday(),pc=lkP
   B.querySelector('[data-l=go]').onclick=()=>{if(au.on&&au.kh){auStop();renderLkTab();return}$('wird').hidden=true;lkStart()};
   B.querySelector('[data-l=set]').onclick=()=>{$('wird').hidden=true;openAudS()}}
 function setWTab(t){wTab=t;store.set('mushaf-wtab',t);document.querySelectorAll('.wtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.wt===t));
-  $('wirdB2').hidden=t!=='r';$('tdB').hidden=t!=='t';$('lkB3').hidden=t!=='l';if(t==='l')renderLkTab();if(t==='t'){tdf.open=false;renderTd()}}
+  $('wirdB2').hidden=t!=='r';$('tdB').hidden=t!=='t';$('lkB3').hidden=t!=='l';$('shzB').hidden=t!=='s';if(t==='s')renderSh();if(t==='l')renderLkTab();if(t==='t'){tdf.open=false;renderTd()}}
 document.querySelectorAll('.wtabs button').forEach(b=>b.onclick=()=>setWTab(b.dataset.wt));
 {const o=$('wirdB').onclick;$('wirdB').onclick=()=>{o();setWTab(wTab)}}
 window.openTd=()=>{$('wirdB').onclick();setWTab('t')};
@@ -2409,7 +2439,7 @@ async function fontsDownload(){
   const job=++fd.job;fd.run=true;wakeOn(true);syncFd();$('fdP').hidden=false;
   const urls=NA()?Array.from({length:604},(_,i)=>'f/p'+String(i+1).padStart(3,'0')+'.woff2'):['qf/idx.json',...Array.from({length:31},(_,k)=>'qf/q'+String(k).padStart(2,'0')+'.woff2')];
   let i=0,done=0,fails=0;
-  const step=()=>{$('fdBar').style.width=(100*done/urls.length)+'%';$('fdT').textContent=NA()?`${ar(done)} / ${ar(urls.length)}`:ar(Math.round(100*done/urls.length))+'٪'};step();
+  const step=()=>{$('fdBar').style.width=(100*done/urls.length)+'%';$('fdT').textContent=NA()?`${ar(done)} / ${ar(urls.length)}`:ar(Math.round(100*done/urls.length))+'%'};step();
   const worker=async()=>{while(i<urls.length&&fd.job===job){const u=urls[i++];let ok=false;
     for(let t=0;t<2&&!ok&&fd.job===job;t++){try{const r=await fetch(u);if(r.ok){await r.arrayBuffer();ok=true}}catch(e){}}
     if(!ok)fails++;done++;if(fd.job===job)step()}};
@@ -2423,13 +2453,13 @@ let da={run:false,job:0,s:0,rc:''};const daJobs=new Set();
 const daKey=rc=>'mushaf-dlall-'+rc;
 const daDone=rc=>+(store.get(daKey(rc))||0);
 function syncDa(){const n=daDone(au.rc),nm=rcName(au.rc);
-  $('daB').textContent=da.run?'إيقاف تنزيل القرآن':n>=114?`القرآن كاملًا محفوظ بصوت ${nm} ✓`:n?`متابعة تنزيل القرآن بصوت ${nm} (${ar(n)} / ١١٤)`:`تنزيل القرآن كاملًا بصوت ${nm}`;
-  $('daH').textContent=n>=114&&!da.run?'كل السور محفوظة في جهازك لهذا القارئ.':'١١٤ سورة، نحو ٥٠٠ إلى ٩٠٠ ميغابايت حسب القارئ. يُفضَّل الاتصال بشبكة Wi-Fi وإبقاء البرنامج مفتوحًا، ويمكنك الإيقاف والمتابعة لاحقًا من حيث توقفت.';
+  $('daB').textContent=da.run?'إيقاف تنزيل القرآن':n>=114?`القرآن كاملًا محفوظ بصوت ${nm} ✓`:n?`متابعة تنزيل القرآن بصوت ${nm} (${ar(n)} / 114)`:`تنزيل القرآن كاملًا بصوت ${nm}`;
+  $('daH').textContent=n>=114&&!da.run?'كل السور محفوظة في جهازك لهذا القارئ.':'114 سورة، نحو 500 إلى 900 ميغابايت حسب القارئ. يُفضَّل الاتصال بشبكة Wi-Fi وإبقاء البرنامج مفتوحًا، ويمكنك الإيقاف والمتابعة لاحقًا من حيث توقفت.';
   if(!NA()&&!webOffline()){$('daB').disabled=true;$('daB').style.opacity=.5;$('daH').textContent='تنزيل التلاوات متاح في تطبيق الجوال، وفي موقع المصحف على GitHub.'}}
-function daStep(){$('daBar').style.width=(100*(da.s-1)/114)+'%';$('daT').textContent=`${ar(da.s-1)} / ١١٤ · سورة ${S[Math.min(114,da.s)-1][0]}`}
+function daStep(){$('daBar').style.width=(100*(da.s-1)/114)+'%';$('daT').textContent=`${ar(da.s-1)} / 114 · سورة ${S[Math.min(114,da.s)-1][0]}`}
 async function daNext(){
   if(!da.run)return;
-  if(da.s>114){da.run=false;wakeOn(false);$('daBar').style.width='100%';$('daT').textContent='١١٤ / ١١٤';syncDa();toast(`حُفظ القرآن كاملًا بصوت ${rcName(da.rc)}`,4500);return}
+  if(da.s>114){da.run=false;wakeOn(false);$('daBar').style.width='100%';$('daT').textContent='114 / 114';syncDa();toast(`حُفظ القرآن كاملًا بصوت ${rcName(da.rc)}`,4500);return}
   daStep();
   if(NA()){da.job=++dl.job;daJobs.add(da.job);AndroidBridge.audioDownload(da.rc,da.s,S[da.s-1][2],da.job);return}
   const urls=[];if(da.s!==1&&da.s!==9)urls.push(aurl(da.rc,'001001.mp3'));for(let a=1;a<=S[da.s-1][2];a++)urls.push(aurl(da.rc,pad3(da.s)+pad3(a)+'.mp3'));
@@ -2464,8 +2494,8 @@ function askRestore(t){let d;try{d=JSON.parse(t)}catch(e){toast('تعذّرت ق
   const D=d.data,J=k=>{try{return JSON.parse(D[k]||'null')}catch(e){return null}};
   const nN=Object.keys(J('mushaf-notes')||{}).length,nB=(J('mushaf-bm')||[]).length||Object.keys(J('mushaf-bm')||{}).length,nT=(J('mushaf-tdn')||[]).length;
   const w=J('mushaf-wird'),lk=J('mushaf-lk'),td=J('mushaf-td');
-  const when=d.exported?new Date(d.exported).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'}):'';
-  const rows=[['تاريخ النسخة',when+(d.appVersion?' · الإصدار '+ar(d.appVersion).replace('.','٫'):'')],['الملاحظات',ar(nN)],['العلامات',ar(nB)],
+  const when=d.exported?new Date(d.exported).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'';
+  const rows=[['تاريخ النسخة',when+(d.appVersion?' · الإصدار '+ar(d.appVersion):'')],['الملاحظات',ar(nN)],['العلامات',ar(nB)],
     ['الورد اليومي',w&&w.sday?'موجود · بعد صفحة '+ar(w.pos):'لا يوجد'],['ختمة الاستماع',lk?'موجودة':'لا توجد'],
     ['ختمة التدبّر',(td?'موجودة':'لا توجد')+' · '+ar(nT)+' ملاحظة تدبّر'],['وقف الورد',D['mushaf-lr']&&+D['mushaf-lr']>=0?'موجودة':'لا توجد']];
   $('bkInfo').innerHTML='<div class="bkt">'+rows.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')+'</div>';
@@ -2493,14 +2523,14 @@ try{if(wird)wirdRoll()}catch(e){}pushWidget();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pushWidget()});
 // ---- user guide: shown once on first launch, reopened from Settings > Tools or the start screen ----
 const GUIDE0=[
- ['home','شاشة البداية',`<p>عند فتح البرنامج تظهر بطاقات تساعدك على البدء، لكل بطاقة لونها:</p><ul><li><b>أكمل وردك</b>: يأخذك إلى الموضع الذي توقفت عنده، مع نسبة ما قرأته من المصحف.</li><li><b>ورد اليوم</b> و<b>آية اليوم</b> و<b>متابعة الاستماع</b> و<b>ختمة الاستماع</b> و<b>ختمة التدبّر</b> و<b>قراءتك هذا الأسبوع</b>.</li><li><b>الاختصارات</b> أعلى الشاشة: الفهرس والبحث والعلامات والملاحظات.</li><li>زر الإعدادات أعلى الشاشة لاختيار البطاقات، أو إخفاء الشاشة كلها.</li></ul>`],
- ['read','القراءة والتنقّل',`<ul><li><b>اسحب يمينًا أو يسارًا</b> لتقليب الصفحات، أو اجعلها <b>تمريرًا للأعلى</b> من الخيارات ← القراءة، ومعها سرعة التقليب وتأثير الانتقال.</li><li>تختفي الأشرطة أثناء القراءة لتتسع الصفحة، وتعود بلمس الصفحة أو بالتمرير للأعلى. وتغيّر ذلك من الخيارات ← القراءة ← <b>ملء الشاشة</b>.</li><li><b>اسم السورة</b> أعلى الصفحة يفتح الفهرس، والخط الذهبي تحته يبيّن موضعك من المصحف. وبعد أي انتقال بعيد يظهر زر <b>رجوع</b> إلى صفحتك السابقة.</li><li>في الأعلى: <b>رصيد الورد</b>، و<b>الوقفات الملوّنة</b>، و<b>وقف الورد</b>، و<b>البحث</b>، و<b>علامة الصفحة</b>.</li><li>في الأسفل: <b>الفهرس</b> (أرقام السور المكية بالكهرماني والمدنية بالفيروزي)، و<b>الاستماع</b>، و<b>الورد</b>، و<b>الخيارات</b>، وشريط التكبير.</li></ul>`],
+ ['home','شاشة البداية',`<p>عند فتح البرنامج تظهر بطاقات تساعدك على البدء، لكل بطاقة لونها:</p><ul><li><b>أكمل وردك</b>: يأخذك إلى الموضع الذي توقفت عنده، مع نسبة ما قرأته من المصحف.</li><li><b>ورد اليوم</b> و<b>آية اليوم</b> و<b>متابعة الاستماع</b> و<b>ختمة الاستماع</b> و<b>ختمة التدبّر</b> و<b>قراءتك هذا الأسبوع</b>.</li><li><b>الاختصارات</b> أعلى الشاشة: الفهرس والبحث والعلامات والملاحظات.</li><li>مفتاح الإعدادات أعلى الشاشة لاختيار البطاقات، أو إخفاء الشاشة كلها.</li></ul>`],
+ ['read','القراءة والتنقّل',`<ul><li><b>اسحب يمينًا أو يسارًا</b> لتقليب الصفحات، أو اجعلها <b>تمريرًا للأعلى</b> من الخيارات ← القراءة، ومعها سرعة التقليب وتأثير الانتقال.</li><li><b>المس الصفحة</b> لإخفاء المفاتيح وأشرطة الجوال فتتسع الصفحة، ولمسة أخرى تعيدها. ولإخفائها تلقائيًا أثناء التمرير وتقليب الصفحات اختر الخيارات ← القراءة ← <b>ملء الشاشة</b> ← «أثناء القراءة».</li><li><b>اسم السورة</b> أعلى الصفحة يفتح الفهرس، والخط الذهبي تحته يبيّن موضعك من المصحف. وبعد أي انتقال بعيد يظهر مفتاح <b>رجوع</b> إلى صفحتك السابقة.</li><li>في الأعلى: <b>رصيد الورد</b>، و<b>الوقفات الملوّنة</b>، و<b>وقف الورد</b>، و<b>البحث</b>، و<b>علامة الصفحة</b>.</li><li>في الأسفل: <b>الفهرس</b> (أرقام السور المكية بالكهرماني والمدنية بالفيروزي)، و<b>الاستماع</b>، و<b>الورد</b>، و<b>الخيارات</b>، وشريط التكبير.</li></ul>`],
  ['act','اضغط مطوّلًا على أي آية',`<p>تُحدَّد الآية وتظهر بطاقة فيها نصها، وسهمان للآية السابقة والتالية:</p><ul><li><b>وقف الورد</b>، و<b>تفسير</b> (المختصر والسعدي وابن كثير ومعاني الكلمات وأسباب النزول)، و<b>استماع</b> من هذه الآية، و<b>تمرير تلقائي</b> منها.</li><li><b>نسخ</b> و<b>مشاركة</b> نص الآية، و<b>ملاحظة</b> تكتبها عليها، و<b>تدبّر</b> إذا بدأت ختمة تدبّر، و<b>وقف ملوّن</b>، و<b>علامة</b>.</li><li>في التفسير اسحب يمينًا أو يسارًا لتفسير الآية التالية أو السابقة.</li></ul>`],
- ['wird','الورد اليومي وعلامة وقف الورد',`<ul><li>من زر <b>الورد</b> حدّد عدد الصفحات يوميًا أو مدة الختمة، ويذكّرك البرنامج كل يوم.</li><li>تُحسب الصفحة مقروءة عندما تنتقل منها إلى التالية بعد قراءتها.</li><li>ضع <b>علامة وقف الورد</b> على الآية التي توقفت عندها، فتُحسب كل الصفحات قبلها. وهذا مفيد إذا قرأت من مصحف ورقي. وإن وضعتها بعيدًا بالخطأ فانقلها إلى الآية الصحيحة فيرجع وردك إليها.</li><li><b>رصيد الورد</b> أعلى الصفحة: ‎-4 للباقي، و0 إذا تم الورد، و‎+6 للزيادة؛ والضغط عليه يفتح الورد.</li><li><b>الودجت</b> في شاشة الجوال: اضغط مطوّلًا على مكان فارغ ← الأدوات ← المصحف الشريف، ولكل ودجت خطها من الخيارات ← الخطوط ← خط الودجت.</li><li><b>الوقفات الملوّنة</b>: ستة ألوان، لكل لون علامة مستقلة عن وقف الورد.</li></ul>`],
- ['aud','الاستماع',`<ul><li>اختر القارئ من ٦٦ قارئًا. <b>اضغط مطوّلًا</b> على القارئ لإضافته إلى <b>المفضّلين</b> (حتى ٤).</li><li>غيّر <b>سرعة التلاوة</b>، وكرّر الآية أو المقطع للحفظ، واختر أين تتوقف التلاوة.</li><li>تتحرك الصفحة مع القارئ لتبقى الآية أمامك، وتستمر التلاوة والشاشة مقفلة.</li><li>نزّل السورة، أو <b>القرآن كاملًا</b> بصوت قارئك، لتسمعه بدون إنترنت.</li></ul>`],
- ['lk','ختمة الاستماع',`<p>ختمة مستقلة تسمع فيها القرآن من الفاتحة إلى الناس، من زر <b>الورد</b> ← ختمة الاستماع أو من نافذة الاستماع.</p><ul><li>يُحفظ موضعها وحدها، فلا يتأثر بسماعك أي آية من مكان آخر.</li><li>تعرض نسبة الإنجاز وما استمعت إليه اليوم، ولها بطاقة في شاشة البداية.</li></ul>`],
- ['td','ختمة التدبّر',`<ul><li>من زر <b>الورد</b> اختر تبويب <b>ختمة التدبّر</b>، وحدّد مدتها: شهر أو شهران أو أكثر أو سنة.</li><li>اقرأ بتمهّل، واضغط مطوّلًا على الآية واختر <b>تدبّر</b> لتكتب ما استوقفك.</li><li>تُحفظ ملاحظات كل ختمة وحدها لتقارن بين ختماتك، ويمكنك تصديرها مع ملاحظاتك.</li></ul>`],
- ['zoom','التكبير والتمرير التلقائي',`<ul><li>كبّر الخط بزرّي <b>−</b> و<b>+</b> في الشريط السفلي، أو بإصبعين على الصفحة. و<b>اضغط مطوّلًا على الشريط</b> لقفل التكبير أو فتحه.</li><li><b>التمرير التلقائي</b>: من الخيارات ← القراءة، أو من بطاقة الآية. أثناءه لمسة على الصفحة توقفه مؤقتًا وأخرى تستأنفه، والضغط المطوّل على آية يفتح خياراتها ثم تستأنف بلمسة.</li></ul>`],
+ ['wird','الورد اليومي وعلامة وقف الورد',`<ul><li>من مفتاح <b>الورد</b> حدّد عدد الصفحات يوميًا أو مدة الختمة، ويذكّرك البرنامج كل يوم.</li><li>تُحسب الصفحة مقروءة عندما تنتقل منها إلى التالية بعد قراءتها.</li><li>ضع <b>علامة وقف الورد</b> على الآية التي توقفت عندها، فتُحسب كل الصفحات قبلها. وهذا مفيد إذا قرأت من مصحف ورقي. وإن وضعتها بعيدًا بالخطأ فانقلها إلى الآية الصحيحة فيرجع وردك إليها.</li><li><b>رصيد الورد</b> أعلى الصفحة: ‎-4 للباقي، و0 إذا تم الورد، و‎+6 للزيادة؛ والضغط عليه يفتح الورد.</li><li><b>الودجت</b> في شاشة الجوال: اضغط مطوّلًا على مكان فارغ ← الأدوات ← المصحف الشريف، ولكل ودجت خطها من الخيارات ← الخطوط ← خط الودجت.</li><li><b>الوقفات الملوّنة</b>: ستة ألوان، لكل لون علامة مستقلة عن وقف الورد.</li></ul>`],
+ ['aud','الاستماع',`<ul><li>اختر القارئ من 66 قارئًا. <b>اضغط مطوّلًا</b> على القارئ لإضافته إلى <b>المفضّلين</b> (حتى 4).</li><li>غيّر <b>سرعة التلاوة</b>، وكرّر الآية أو المقطع للحفظ، واختر أين تتوقف التلاوة.</li><li>تتحرك الصفحة مع القارئ لتبقى الآية أمامك، وتستمر التلاوة والشاشة مقفلة.</li><li>نزّل السورة، أو <b>القرآن كاملًا</b> بصوت قارئك، لتسمعه بدون إنترنت.</li></ul>`],
+ ['lk','ختمة الاستماع',`<p>ختمة مستقلة تسمع فيها القرآن من الفاتحة إلى الناس، من مفتاح <b>الورد</b> ← ختمة الاستماع أو من نافذة الاستماع.</p><ul><li>يُحفظ موضعها وحدها، فلا يتأثر بسماعك أي آية من مكان آخر.</li><li>تعرض نسبة الإنجاز وما استمعت إليه اليوم، ولها بطاقة في شاشة البداية.</li></ul>`],
+ ['td','ختمة التدبّر',`<ul><li>من مفتاح <b>الورد</b> اختر تبويب <b>ختمة التدبّر</b>، وحدّد مدتها: شهر أو شهران أو أكثر أو سنة.</li><li>اقرأ بتمهّل، واضغط مطوّلًا على الآية واختر <b>تدبّر</b> لتكتب ما استوقفك.</li><li>تُحفظ ملاحظات كل ختمة وحدها لتقارن بين ختماتك، ويمكنك تصديرها مع ملاحظاتك.</li></ul>`],
+ ['zoom','التكبير والتمرير التلقائي',`<ul><li>كبّر الخط بمفتاحي <b>−</b> و<b>+</b> في الشريط السفلي، أو بإصبعين على الصفحة. و<b>اضغط مطوّلًا على الشريط</b> لقفل التكبير أو فتحه.</li><li><b>التمرير التلقائي</b>: من الخيارات ← القراءة، أو من بطاقة الآية. أثناءه لمسة على الصفحة توقفه مؤقتًا وأخرى تستأنفه، والضغط المطوّل على آية يفتح خياراتها ثم تستأنف بلمسة.</li></ul>`],
  ['opts','الخيارات',`<p>أربعة تبويبات ملوّنة، وتحتها أسماء مختصرة لأقسام كل تبويب تنقلك إليها مباشرة:</p><ul><li><b>القراءة</b>: طريقة التحريك، والتمرير التلقائي، وملء الشاشة، وإعدادات الصفحة، ووضع الحفظ.</li><li><b>المظهر</b>: ألوان الصفحة وفلتر الضوء الأزرق، وخلفيات المفاتيح (ناعمة زرقاء أو خضراء)، وشاشة البداية.</li><li><b>الخطوط</b>: خط التطبيق، وخط القوائم والتعريفات، وخط القرآن عند التكبير، و<b>اسم السورة في الصفحة</b> (الإطار البسيط أو المزخرف، والخط، والحجم)، وخط التفسير.</li><li><b>أدوات</b>: هذا الدليل، والتنزيل للقراءة بدون إنترنت، والنسخة الاحتياطية، والملاحظات والسجل والمصادر.</li></ul>`]];
 // the guide lives on the site too (help/guide.json and its pictures): a newer one is fetched and kept, so it can change without a new version
 const GD_SITE=window.WEB_BUILD?'':'https://za2026za.github.io/mushaf/';
@@ -2575,16 +2605,18 @@ syncLrB();
 $('contGo').onclick=goLastRead; $('contX').onclick=()=>{$('cont').hidden=true};
 
 // ---- 1.93: fill-screen modes (auto: the bars hide while reading; full: the phone's bars too; keep: always shown) ----
-var barsM=['auto','full','keep'].includes(store.get('mushaf-bars'))?store.get('mushaf-bars'):'auto';
+var barsM=['tap','auto','full','keep'].includes(store.get('mushaf-bars'))?store.get('mushaf-bars'):'tap';
+const barsAuto=()=>barsM==='auto'||barsM==='full';
 function renderBars(){document.querySelectorAll('#barsG [data-bars]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bars===barsM))}
 document.querySelectorAll('#barsG [data-bars]').forEach(b=>b.onclick=()=>{barsM=b.dataset.bars;store.set('mushaf-bars',barsM);renderBars();if(imm)toggleImm(false)});
 renderBars();
-{let uT=0,lastY=null,acc=0;['touchstart','touchmove','wheel'].forEach(ev=>view.addEventListener(ev,()=>{uT=Date.now()},{passive:true}));
+{let uT=0,lastY=null,acc=0,cool=0;['touchstart','touchmove','wheel'].forEach(ev=>view.addEventListener(ev,()=>{uT=Date.now()},{passive:true}));
   view.addEventListener('scroll',()=>{const y=view.scrollTop;if(lastY===null){lastY=y;return}const d=y-lastY;lastY=y;
-    if(barsM==='keep'||mode!=='v'||Date.now()-uT>800||(typeof as!=='undefined'&&as.on))return;
-    acc=acc*d>0?acc+d:d;if(acc>40&&!imm){acc=0;toggleImm(true)}else if(acc<-70&&imm){acc=0;toggleImm(false)}},{passive:true})}
+    if(!barsAuto()||mode!=='v'||Date.now()-uT>800||(typeof as!=='undefined'&&as.on))return;
+    if(Date.now()<cool){acc=0;return}
+    acc=acc*d>0?acc+d:d;if(acc>120&&!imm){acc=0;cool=Date.now()+600;lastY=null;toggleImm(true)}else if(acc<-170&&imm){acc=0;cool=Date.now()+600;lastY=null;toggleImm(false)}},{passive:true})}
 {const sh0=show;show=function(pg,keep){const was=cur;const r=sh0.apply(this,arguments);
-  try{if(barsM!=='keep'&&mode!=='v'&&!keep&&was&&pg!==was&&Math.abs(pg-was)<=2&&!imm&&$('home').hidden!==false&&document.querySelectorAll('.ovl:not([hidden])').length===0)toggleImm(true)}catch(e){}
+  try{if(barsAuto()&&mode!=='v'&&!keep&&was&&pg!==was&&Math.abs(pg-was)<=2&&!imm&&$('home').hidden!==false&&document.querySelectorAll('.ovl:not([hidden])').length===0)toggleImm(true)}catch(e){}
   return r}}
 
 // ---- 1.93: surah header: decorated frame, calligraphy font, one size for all names ----
@@ -2647,10 +2679,10 @@ function decoFrame(c,w,h,P,n){const line=Math.max(1.2,h*.035);
   c.fillStyle=P.gold;for(const [px,dir] of [[cl,-1],[cr,1]]){c.beginPath();c.arc(px+dir*line*3.2,cy,line*1.6,0,7);c.fill()}
   c.fillStyle=P.ink;c.textAlign='center';c.direction='rtl';
   const two=(x,a,b)=>{c.font=`${mr*.5}px QAMIRI,serif`;c.fillText(a,x,cy-mr*.08);c.font=`${mr*.62}px QAMIRI,serif`;c.fillText(b,x,cy+mr*.6)};
-  two(mx[1],'ترتيبها',ar(n));two(mx[0],'آياتها',ar(S[n-1][2]))}
+  two(mx[1],'ترتيبها',arQ(n));two(mx[0],'آياتها',arQ(S[n-1][2]))}
 {const aT=applyTheme;applyTheme=function(){aT.apply(this,arguments);requestAnimationFrame(redrawHeads)}}
 addEventListener('resize',()=>requestAnimationFrame(redrawHeads));
-function renderHs(){$('shV').textContent=ar(hs.size)+'٪';$('shB').checked=hs.bold;
+function renderHs(){$('shV').textContent=ar(hs.size)+'%';$('shB').checked=hs.bold;
   document.querySelectorAll('#shFr [data-shfr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.shfr===hs.frame));
   const pv=$('hdPrev');pv.dataset.s=(typeof surahAt==='function'&&cur?surahAt(cur):1)||1;
   const L=$('hfList');L.classList.add('g2');L.replaceChildren();
@@ -2678,8 +2710,8 @@ function applyLfont(){const r=document.documentElement.style;r.setProperty('--ls
   if(lfont==='app'||!UFONTS.some(f=>f[0]===lfont)){r.removeProperty('--f-list');return}
   if(lfont==='system'){r.setProperty('--f-list','system-ui,sans-serif');return}
   loadFx(lfont).then(()=>r.setProperty('--f-list',`FX_${lfont},var(--f-ui)`)).catch(()=>{})}
-function renderLfont(){$('lzV').textContent=ar(Math.round(lsz*100))+'٪';
-  fontList($('lfList'),[['app','كخط التطبيق']].concat(UFONTS.map(([k,n])=>[k==='system'?'sysfont':k,n])),lfont==='system'?'sysfont':lfont,'سورة البقرة · مدنية · ٢٨٦ آية',k=>{lfont=k==='sysfont'?'system':k;store.set('mushaf-lfn',lfont);applyLfont();renderLfont()});
+function renderLfont(){$('lzV').textContent=ar(Math.round(lsz*100))+'%';
+  fontList($('lfList'),[['app','كخط التطبيق']].concat(UFONTS.map(([k,n])=>[k==='system'?'sysfont':k,n])),lfont==='system'?'sysfont':lfont,'سورة البقرة · مدنية · 286 آية',k=>{lfont=k==='sysfont'?'system':k;store.set('mushaf-lfn',lfont);applyLfont();renderLfont()});
   $('lfList').classList.add('g2')}
 const setLsz=d=>{lsz=Math.round(Math.max(.85,Math.min(1.5,lsz+d))*100)/100;store.set('mushaf-lfs',lsz);applyLfont();renderLfont()};
 $('lzM').onclick=()=>setLsz(-.05);$('lzP').onclick=()=>setLsz(.05);
@@ -2724,6 +2756,64 @@ if(!window.AndroidBridge){const fitH=()=>{const h=Math.round(window.innerHeight)
   if(web){let on=store.get('mushaf-webfs')==='1';$('webFsRow').hidden=false;$('webFsT').checked=on;
     $('webFsT').onchange=e=>{on=e.target.checked;store.set('mushaf-webfs',on?'1':'0');if(!on)webFs(false);else toast('المس الصفحة لإخفاء شريط المتصفح')};
     view.addEventListener('click',e=>{if(on&&(e.target.closest('.page')||e.target===view||e.target===stage))webFs(true)})}}
+
+// ---- 2.02: «تحزيب الصحابة رضي الله عنهم»: the Quran in seven parts, one a day («فمي بشوق») ----
+const SH=[['ف','الفاء',1,4],['م','الميم',5,9],['ي','الياء',10,16],['ب','الباء',17,25],['ش','الشين',26,36],['و','الواو',37,49],['ق','القاف',50,114]];
+const WDAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+// pages of each part: from its first surah's heading to the page of its last verse
+const shPages=h=>{const[, ,a,b]=SH[h];return [h?surahStart[a]:1,b===114?604:QDATA.vp[VB[b]-1]]};
+let sh=null;try{sh=JSON.parse(store.get('mushaf-sh')||'null')}catch(e){}
+const saveSh=()=>store.set('mushaf-sh',JSON.stringify(sh));
+let shf={mode:'seq',wd:5,open:false};
+const keyAdd=(k,n)=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return dkey(d)};
+// which part belongs to a day, and the first day of the week-cycle that holds it
+function shDay(k){k=k||today();
+  if(sh.mode==='week'){const wd=new Date(k+'T12:00:00').getDay(),h=(wd-(sh.wd??5)+7)%7;sh.mode='seq';sh.start=keyAdd(k,-h);saveSh()}
+  const n=Math.max(0,dayNum(k)-dayNum(sh.start)),h=n%7;return {h,c0:keyAdd(k,-h)}}
+const shDone=(k,h)=>sh.done&&sh.done[k]===h;
+function shRead(h,k){const[a,b]=shPages(h);return (rlog[k||today()]||[]).filter(p=>p>=a&&p<=b).length}
+function shMark(on){const k=today(),{h}=shDay(k);sh.done=sh.done||{};
+  // a khatma counts when the seventh part completes a week with all seven parts done
+  if(on){if(shDone(k,h))return;sh.done[k]=h;const c0=shDay(k).c0,full=h===6&&SH.every((x,i)=>shDone(keyAdd(c0,i),i));
+    if(full){sh.k=(sh.k||0)+1;sh.kd=k}toast(full?'أتممت الأحزاب السبعة وختمت القرآن، تقبّل الله منك':'أتممت حزب اليوم، تقبّل الله منك',4000)}
+  else{if(!shDone(k,h))return;delete sh.done[k];if(sh.kd===k){sh.k=Math.max(0,(sh.k||0)-1);delete sh.kd}}
+  // keep the record short: the last 60 days
+  Object.keys(sh.done).forEach(d=>{if(dayNum(k)-dayNum(d)>60)delete sh.done[d]});saveSh();homeRefresh()}
+// a page read today inside today's part counts; the whole part read marks it done
+{const lp=logPage;logPage=function(pg){lp.apply(this,arguments);try{if(!sh)return;const k=today(),{h}=shDay(k),[a,b]=shPages(h);
+  if(pg>=a&&pg<=b){if(!shDone(k,h)&&shRead(h,k)>=b-a+1)shMark(true);if(!$('wird').hidden&&wTab==='s')renderSh()}}catch(e){}}}
+function shNext(h){const[a,b]=shPages(h),r=rlog[today()]||[];for(let p=a;p<=b;p++)if(!r.includes(p))return p;return a}
+function renderSh(){const B=$('shzB');
+  if(!sh||shf.open){const m=shf.mode;
+    B.innerHTML=`<div class="og"><div class="wc"><div class="sub">تحزيب الصحابة رضي الله عنهم للقرآن</div><div class="big">ختمة في سبعة أيام، كل يوم حزب</div>
+      <div class="sub">كان الصحابة رضي الله عنهم يحزّبون القرآن سبعة أحزاب يجمعها قولهم «فمي بشوق»: الفاتحة إلى النساء، ثم المائدة إلى التوبة، ثم يونس إلى النحل، ثم الإسراء إلى الفرقان، ثم الشعراء إلى يس، ثم الصافات إلى الحجرات، ثم ق إلى الناس.</div></div></div>
+      <div class="og"><small class="hint">تبدأ في أي يوم: الحزب الأول (الفاء) يوم تبدأ، ثم حزب كل يوم حتى القاف في اليوم السابع. تُحسب الصفحات التي تقرؤها في حزب اليوم تلقائيًا، ويتم الحزب بقراءة صفحاته كلها، ولك مفتاح «أتممت حزب اليوم» إن قرأته من مصحف ورقي.</small></div>
+      <div class="og"><button class="wide" id="shGo">ابدأ ختمة تحزيب الصحابة</button></div>`;
+    $('shGo').onclick=()=>{const k=today();
+      sh={mode:'seq',start:k,done:{},k:0};
+      shf.open=false;saveSh();renderSh();homeRefresh();toast('حزب اليوم: '+SH[shDay().h][1])};
+    return}
+  const k=today(),{h,c0}=shDay(k),[a,b]=shPages(h),n=b-a+1,rd=Math.min(n,shRead(h,k)),dn=shDone(k,h),pc=dn?100:Math.round(rd/n*100);
+  const nm=x=>`من سورة ${S[SH[x][2]-1][0]} إلى آخر سورة ${S[SH[x][3]-1][0]}`;
+  const dayL=i=>'اليوم '+['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'][i];
+  const list=SH.map((x,i)=>{const d=keyAdd(c0,i),[pa,pb]=shPages(i),ok=shDone(d,i);
+    return `<button data-h="${i}" class="${i===h?'now':''}"><i class="ln">${x[0]}</i><span class="lt"><b>${dayL(i)} · ${x[1]}</b><small>${nm(i)} · ص ${ar(pa)}–${ar(pb)}</small></span><span class="ld2${ok?' ok':''}">${ok?'✓':i===h?'اليوم':''}</span></button>`}).join('');
+  B.innerHTML=`<div class="og"><div class="wc"><div class="sub">حزب اليوم · ${dayL(h)}</div><div class="big">${SH[h][1]}: ${nm(h)}</div>
+      <div class="sub">صفحة ${ar(a)} إلى ${ar(b)} · ${ar(n)} صفحة</div>
+      <div class="dlp"><div class="bar2"><i style="width:${pc}%"></i></div><span>${ar(pc)}%</span></div>
+      <div class="sub">${dn?'أتممت حزب اليوم ✓':rd?'قرأت اليوم '+ar(rd)+' من '+ar(n)+' صفحة':'لم تبدأ حزب اليوم بعد'}${sh.k?' · الختمات المكتملة: '+ar(sh.k):''}</div></div>
+    <button class="wide" id="shRead">${dn?'اذهب إلى حزب اليوم':'اذهب إلى حزب اليوم · صفحة '+ar(shNext(h))}</button>
+    <button class="wide alt" id="shDoneB">${dn?'إلغاء «أتممت حزب اليوم»':'أتممت حزب اليوم'}</button></div>
+    <div class="og"><div class="ol">أحزاب هذا الأسبوع</div><div class="shl">${list}</div>
+      <small class="hint">«فمي بشوق»: كل حرف أول سورة في حزبه. اضغط على أي حزب للانتقال إلى أوله.</small></div>
+    <div class="og"><div class="ol">الإعدادات</div><div class="sub" style="font-size:12px;color:var(--muted)">بدأت يوم ${WDAYS[new Date(sh.start+'T12:00:00').getDay()]} ${sh.start.split('-').reverse().map(x=>ar(+x)).join('/')}</div>
+      <div class="wrow"><button class="wide alt" id="shEdit">البدء من اليوم</button><button class="wide alt" id="shEnd">إنهاء الختمة</button></div></div>`;
+  $('shRead').onclick=()=>{$('wird').hidden=true;show(dn?a:shNext(h))};
+  $('shDoneB').onclick=()=>{shMark(!dn);renderSh()};
+  B.querySelectorAll('.shl button').forEach(x=>x.onclick=()=>{$('wird').hidden=true;show(shPages(+x.dataset.h)[0])});
+  $('shEdit').onclick=()=>{sh.start=today();saveSh();renderSh();homeRefresh();toast('بدأت من اليوم: حزب الفاء')};
+  {let armed=0;$('shEnd').onclick=e=>{if(!armed){armed=1;e.target.textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{armed=0;if(e.target.isConnected)e.target.textContent='إنهاء الختمة'},3000);return}
+    sh=null;store.set('mushaf-sh','null');shf={mode:'seq',wd:5,open:false};renderSh();homeRefresh();toast('أُنهيت ختمة تحزيب الصحابة')}}}
 show(cur);
 if(homeOn)openHome();
 else if(lastRead>=0&&QDATA.vp[lastRead]!==cur){$('contT').textContent='· '+vRef(lastRead);$('cont').hidden=false;setTimeout(()=>{$('cont').hidden=true},9000)}
